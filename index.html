@@ -506,7 +506,7 @@ details.rules.tac > summary {
   border: 1px solid #4a5470; border-left: 3px solid #c2404c; background: rgba(17,20,29,.82); padding: .45rem .8rem;
   clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
 }
-details.rules.tac > summary::before { content: "05"; }
+details.rules.tac > summary::before { content: "04"; }
 .hero .kicker {
   color: #ffd9dc; border: 1px solid rgba(194,64,76,.7); border-radius: 0; background: rgba(17,20,29,.78);
   clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
@@ -522,7 +522,7 @@ details.rules.tac > summary::before { content: "05"; }
 
 /* Paneļi v2 — 2. iterācija */
 .tac .hud-h::before, .tac > summary::before { content: attr(data-idx) " \00B7"; }
-details.rules.tac > summary::before { content: "05 \00B7"; }
+details.rules.tac > summary::before { content: "04 \00B7"; }
 .tac .teams-head { flex-wrap: wrap; row-gap: .45rem; }
 .tac .count { white-space: nowrap; }
 @media (max-width: 420px) {
@@ -535,42 +535,16 @@ details.rules.tac > summary::before { content: "05 \00B7"; }
 /* Paneļi v2 — 3. iterācija */
 .tac .err, .tac .msg { text-transform: none; letter-spacing: 0; font-family: var(--font); }
 .tac .check { text-transform: none; letter-spacing: 0; }
-/* Pieteikšanās aptauja un solo pieteikšanās */
+/* Komandas un solo pieteikšanās */
 .hero .reg-note {
   display: block; width: fit-content; max-width: 100%; margin: .9rem auto 0; padding: .55rem .85rem;
   background: rgba(17,20,29,.9); border: 1px solid #4a5470; border-left: 3px solid #c2404c;
   color: #f1f3fa; font-weight: 600; font-size: .9rem; line-height: 1.4; text-decoration: none;
 }
-#balsojums { scroll-margin-top: .75rem; }
-.fp-options { display: grid; grid-template-columns: 1fr; gap: .55rem; }
-.tac .fp-option {
-  display: block; width: 100%; text-align: left; cursor: pointer; color: #f1f3fa; font: inherit;
-  padding: .72rem .8rem; background: rgba(6,8,12,.78); border: 1px solid #3a4258; border-radius: 0;
-  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
-  transition: border-color .15s, background .15s;
-}
-.tac .fp-option:hover { border-color: #c2404c; background: rgba(40,24,30,.85); }
-.tac .fp-option[aria-pressed=true] { border-color: #e0404c; box-shadow: inset 0 0 0 1px #e0404c, 0 0 16px rgba(255,42,42,.25); }
-.tac .fp-option:disabled { cursor: wait; }
-.fp-head { display: flex; align-items: flex-start; gap: .65rem; }
-.fp-mark { flex: none; width: 16px; height: 16px; margin-top: .25rem; border: 1px solid #7d869b; transform: rotate(45deg) scale(.8); }
-.fp-option[aria-pressed=true] .fp-mark { background: #e0404c; border-color: #ff8a8f; box-shadow: 0 0 8px rgba(255,42,42,.6); }
-.fp-text { display: block; flex: 1; min-width: 0; }
-.fp-title { display: block; font: 600 1.08rem/1.25 var(--display); text-transform: uppercase; letter-spacing: .05em; }
-.fp-desc { display: block; margin-top: .15rem; color: #a7aec4; font-size: .82rem; line-height: 1.4; }
-.fp-result { display: block; margin-top: .55rem; }
-.fp-bar { display: block; height: 6px; background: rgba(6,8,12,.8); border: 1px solid #3a4258; overflow: hidden; }
-.fp-bar i { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #9E3039, #ff2a2a); transition: width .25s; }
-.fp-stats { display: flex; justify-content: space-between; gap: .5rem; margin-top: .3rem; font: 600 .76rem/1.3 var(--tac-mono); color: #ffd9dc; }
-.fp-foot { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem 1rem; flex-wrap: wrap; margin-top: .8rem; color: #a7aec4; font-size: .8rem; }
-.fp-foot p { margin: 0; }
-.fp-foot a { font-family: var(--tac-mono); font-size: .75rem; text-underline-offset: 3px; }
-#fp-total { color: #f1f3fa; font-family: var(--tac-mono); font-weight: 700; }
-#fp-msg { margin-top: .6rem; }
 .reg-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; margin: 0 0 .9rem; }
 .tac .reg-toggle button {
   cursor: pointer; min-height: 44px; padding: .55rem .7rem; color: #cfd4e4; background: rgba(6,8,12,.78);
-  border: 1px solid #3a4258; border-radius: 0; font: 600 1rem/1.2 var(--display); text-transform: uppercase; letter-spacing: .08em;
+  border: 1px solid #3a4258; border-radius: 0; font: 600 1rem/1.2 var(--display); text-transform: uppercase; letter-spacing: .06em; text-align: center; text-wrap: balance;
   clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
 }
 .tac .reg-toggle button:hover { border-color: #c2404c; }
@@ -579,14 +553,13 @@ details.rules.tac > summary::before { content: "05 \00B7"; }
   box-shadow: inset 0 -3px 0 #ff6b6b;
 }
 .tac .reg-toggle button:disabled { cursor: wait; }
-.tac .fp-option:focus-visible, .tac .reg-toggle button:focus-visible { outline: 2px solid #ff8a8f; outline-offset: -4px; }
+.tac .reg-toggle button:focus-visible { outline: 2px solid #ff8a8f; outline-offset: -4px; }
 #pieteikties .pair.solo { grid-template-columns: 1fr; }
 .solo-list-wrap { margin-top: 1.15rem; padding-top: 1rem; border-top: 1px solid #3a4258; }
 .tac .solo-list-wrap h3 { margin: 0; font: 600 1.15rem/1.2 var(--display); text-transform: uppercase; letter-spacing: .06em; color: #f1f3fa; }
 .tac .solo-list-wrap > .lead { margin: .35rem 0 .8rem; }
 .solo-list li span:last-child { overflow-wrap: anywhere; min-width: 0; }
-#balsojums [hidden], #pieteikties [hidden], .solo-list-wrap [hidden] { display: none !important; }
-@media (prefers-reduced-motion: reduce) { .fp-bar i { transition: none; } }
+#pieteikties [hidden], .solo-list-wrap [hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -612,36 +585,12 @@ details.rules.tac > summary::before { content: "05 \00B7"; }
   </section>
 
   <main>
-    <section class="card tac" id="balsojums" aria-labelledby="fp-h">
-      <h2 id="fp-h" class="hud-h" data-idx="01">Kā labāk pieteikties turnīram?</h2>
-      <p class="lead">Balsot var ikviens — bez komandas un bez konta. Savu balsi var mainīt.</p>
-      <div class="fp-options" role="group" aria-labelledby="fp-h">
-        <button type="button" class="fp-option" data-choice="teams" aria-pressed="false">
-          <span class="fp-head"><span class="fp-mark" aria-hidden="true"></span><span class="fp-text"><span class="fp-title">Gatavās komandas</span><span class="fp-desc">Piesakies kopā ar savu pārinieku</span></span></span>
-          <span class="fp-result" hidden><span class="fp-bar" aria-hidden="true"><i></i></span><span class="fp-stats"><span class="fp-count"></span><span class="fp-pct"></span></span></span>
-        </button>
-        <button type="button" class="fp-option" data-choice="random" aria-pressed="false">
-          <span class="fp-head"><span class="fp-mark" aria-hidden="true"></span><span class="fp-text"><span class="fp-title">Nejauši pāri</span><span class="fp-desc">Katrs piesakās viens, komandas izlozē</span></span></span>
-          <span class="fp-result" hidden><span class="fp-bar" aria-hidden="true"><i></i></span><span class="fp-stats"><span class="fp-count"></span><span class="fp-pct"></span></span></span>
-        </button>
-        <button type="button" class="fp-option" data-choice="both" aria-pressed="false">
-          <span class="fp-head"><span class="fp-mark" aria-hidden="true"></span><span class="fp-text"><span class="fp-title">Abi varianti</span><span class="fp-desc">Var pieteikties gan komanda, gan viens pats; atsevišķi pieteikušos spēlētājus sadala pāros</span></span></span>
-          <span class="fp-result" hidden><span class="fp-bar" aria-hidden="true"><i></i></span><span class="fp-stats"><span class="fp-count"></span><span class="fp-pct"></span></span></span>
-        </button>
-      </div>
-      <p class="msg" id="fp-msg" role="status" aria-live="polite"></p>
-      <div class="fp-foot">
-        <p id="fp-total" hidden></p>
-        <p><a href="#balsojums" id="fp-share">Kopēt saiti uz balsojumu</a></p>
-      </div>
-    </section>
-
     <section class="card tac" id="pieteikties" aria-labelledby="reg-h">
-      <h2 id="reg-h" class="hud-h" data-idx="02">Pieteikt komandu</h2>
-      <p class="lead">Komandā ir 2 spēlētāji. Aizpildi formu un piesakies.</p>
+      <h2 id="reg-h" class="hud-h" data-idx="01">Pieteikt komandu</h2>
+      <p class="lead">Piesakies kā komanda vai solo. Komandā ir 2 spēlētāji.</p>
       <div class="reg-toggle" role="group" aria-label="Pieteikšanās veids">
-        <button type="button" data-mode="team" aria-pressed="true" aria-controls="reg-form">Komanda</button>
-        <button type="button" data-mode="solo" aria-pressed="false" aria-controls="reg-form">Solo</button>
+        <button type="button" data-mode="team" aria-pressed="true" aria-controls="reg-form">Pieteikties kā komanda</button>
+        <button type="button" data-mode="solo" aria-pressed="false" aria-controls="reg-form">Pieteikties kā solo</button>
       </div>
       <form id="reg-form" novalidate autocomplete="off">
         <label class="f">Komandas nosaukums
@@ -678,7 +627,7 @@ details.rules.tac > summary::before { content: "05 \00B7"; }
 
     <section class="card tac" aria-labelledby="teams-h">
       <div class="teams-head">
-        <h2 id="teams-h" class="hud-h" data-idx="03">Pieteiktās komandas</h2>
+        <h2 id="teams-h" class="hud-h" data-idx="02">Pieteiktās komandas</h2>
         <span class="count" id="team-count"></span>
       </div>
       <div class="bar" aria-hidden="true"><i id="team-bar"></i></div>
@@ -696,7 +645,7 @@ details.rules.tac > summary::before { content: "05 \00B7"; }
     </section>
 
     <section class="card tac" id="karsu-balsojums" aria-labelledby="vote-h">
-      <h2 id="vote-h" class="hud-h" data-idx="04">Karšu balsojums</h2>
+      <h2 id="vote-h" class="hud-h" data-idx="03">Karšu balsojums</h2>
       <p class="lead">Katra pieteiktā komanda izvēlas līdz 3 kartēm, kurās vēlas spēlēt. Atkārtots balsojums aizstāj iepriekšējo.</p>
       <form id="vote-form" novalidate autocomplete="off">
         <label class="f vote-team">Komandas nosaukums
@@ -717,7 +666,7 @@ details.rules.tac > summary::before { content: "05 \00B7"; }
     </section>
 
     <details class="rules tac" id="noteikumi">
-      <summary data-idx="05">Noteikumi</summary>
+      <summary data-idx="04">Noteikumi</summary>
       <div class="card rules-body tac">
         <ul>
           <li>Formāts: <b>2v2</b>, režīms <b>Search and Destroy</b>.</li>
@@ -1351,112 +1300,6 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
     } finally { clearTimeout(timer); }
   }
 
-  /* Aptauja */
-  const STORE = "kos_format_poll_v1";
-  const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
-  const choices = ["teams", "random", "both"];
-  const buttons = Array.from(document.querySelectorAll("#balsojums .fp-option"));
-  const fpMsg = q("#fp-msg"), totalEl = q("#fp-total");
-  let state = { id: null, choice: null };
-  let voting = false, pollSeq = 0;
-
-  function validState(s) {
-    return s && typeof s.id === "string" && UUID.test(s.id)
-      ? { id: s.id, choice: choices.includes(s.choice) ? s.choice : null } : null;
-  }
-  function load() {
-    try { const s = validState(JSON.parse(localStorage.getItem(STORE) || "null")); if (s) state = s; } catch (e) {}
-  }
-  function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
-  function newId() {
-    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
-    const b = new Uint8Array(16);
-    crypto.getRandomValues(b);
-    b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
-    const h = Array.from(b, x => x.toString(16).padStart(2, "0")).join("");
-    return h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" + h.slice(16, 20) + "-" + h.slice(20);
-  }
-  function pollMessage(text, kind) { fpMsg.textContent = text || ""; fpMsg.className = "msg" + (kind ? " " + kind : ""); }
-  function word(n, forms) {
-    const d = n % 10, h = n % 100;
-    if (d === 1 && h !== 11) return forms[0];
-    if (d === 0 || (h >= 11 && h <= 19)) return forms[2];
-    return forms[1];
-  }
-  function drawPoll(data) {
-    buttons.forEach(b => {
-      b.setAttribute("aria-pressed", String(b.dataset.choice === state.choice));
-      const res = b.querySelector(".fp-result");
-      res.hidden = !data;
-      if (data) {
-        const n = Number(data[b.dataset.choice]) || 0;
-        const total = Number(data.total) || 0;
-        const pct = total ? Math.round(n * 100 / total) : 0;
-        b.querySelector(".fp-bar i").style.width = pct + "%";
-        b.querySelector(".fp-count").textContent = n + " " + word(n, ["balss", "balsis", "balsu"]);
-        b.querySelector(".fp-pct").textContent = pct + "%";
-      }
-    });
-    totalEl.hidden = !data;
-    if (data) totalEl.textContent = "Kopā balsu: " + (Number(data.total) || 0);
-  }
-  const validCounts = d => d && ["teams", "random", "both", "total"].every(k => typeof d[k] === "number");
-  async function refreshPoll() {
-    if (voting) return;
-    load();
-    if (!state.choice) { drawPoll(null); return; }
-    const seq = ++pollSeq;
-    try {
-      const d = await call("kos_format_results");
-      if (seq !== pollSeq || voting) return;
-      if (!validCounts(d)) throw new Error("bad results");
-      drawPoll(d);
-    } catch (e) {
-      if (seq === pollSeq && !voting) pollMessage("Neizdevās ielādēt balsojuma rezultātus. Mēģini pārlādēt lapu.", "bad");
-    }
-  }
-  buttons.forEach(b => b.addEventListener("click", async () => {
-    if (voting) return;
-    voting = true; pollSeq++;
-    buttons.forEach(x => x.disabled = true);
-    pollMessage("Saglabā balsi…", "");
-    try {
-      load();
-      if (!state.id) state.id = newId();
-      save();
-      const choice = b.dataset.choice;
-      const previous = state.choice;
-      const d = await call("kos_vote_format", { voter_id: state.id, choice });
-      if (validCounts(d)) {
-        state.choice = choice; save(); drawPoll(d);
-        pollMessage((previous && previous !== choice ? "Tava balss ir mainīta." : "Tava balss ir saglabāta.") + " Lai mainītu, izvēlies citu variantu.", "ok");
-      } else if (d && d.code === "full") {
-        pollMessage("Balsojumā sasniegts maksimālais balsu skaits.", "bad");
-      } else {
-        pollMessage("Neizdevās saglabāt balsi. Mēģini vēlreiz.", "bad");
-      }
-    } catch (e) {
-      pollMessage("Neizdevās saglabāt balsi. Pārbaudi interneta savienojumu un mēģini vēlreiz.", "bad");
-    } finally {
-      voting = false;
-      buttons.forEach(x => x.disabled = false);
-      if (document.activeElement === document.body) b.focus({ preventScroll: true });
-    }
-  }));
-  q("#fp-share").addEventListener("click", async (ev) => {
-    if (!navigator.clipboard || !window.isSecureContext) return;
-    ev.preventDefault();
-    const link = (location.protocol === "file:" ? "https://cod.flowathletiq.com/" : location.origin + location.pathname) + "#balsojums";
-    try {
-      await navigator.clipboard.writeText(link);
-      pollMessage("Saite nokopēta: " + link, "ok");
-    } catch (e) {
-      history.replaceState(null, "", "#balsojums");
-      pollMessage("Saite uz balsojumu: " + link, "");
-    }
-  });
-  window.addEventListener("storage", e => { if (e.key === STORE) refreshPoll(); });
-
   /* Solo reģistrācija */
   const section = q("#pieteikties"), form = q("#reg-form"), f = form.elements;
   const teamBtn = q("#reg-btn"), soloBtn = q("#solo-btn"), formMsg = q("#form-msg");
@@ -1495,7 +1338,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
     q("#reg-h").textContent = solo ? "Pieteikties solo" : "Pieteikt komandu";
     lead.textContent = solo
       ? "Pieteikšanās vienam spēlētājam. Solo spēlētājus sadalīsim komandās."
-      : "Komandā ir 2 spēlētāji. Aizpildi formu un piesakies.";
+      : "Piesakies kā komanda vai solo. Komandā ir 2 spēlētāji.";
     teamBtn.hidden = solo; soloBtn.hidden = !solo;
   }
   modeButtons.forEach(b => b.addEventListener("click", () => {
@@ -1585,12 +1428,9 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
     }
   }
 
-  refreshPoll(); refreshSolo();
-  window.addEventListener("load", () => {
-    if (location.hash === "#balsojums") q("#balsojums").scrollIntoView({ block: "start" });
-  });
+  refreshSolo();
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) { refreshPoll(); refreshSolo(); }
+    if (!document.hidden) { refreshSolo(); }
   });
 })();
 </script>
