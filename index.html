@@ -653,11 +653,11 @@ details.rules.tac > summary::before { content: "04 \00B7"; }
 
     <section class="card tac" id="karsu-balsojums" aria-labelledby="vote-h">
       <h2 id="vote-h" class="hud-h" data-idx="03">Karšu balsojums</h2>
-      <p class="lead">Katra pieteiktā komanda izvēlas līdz 3 kartēm, kurās vēlas spēlēt. Atkārtots balsojums aizstāj iepriekšējo.</p>
+      <p class="lead">Katrs pieteiktais spēlētājs — komandā vai solo — izvēlas līdz 3 kartēm, kurās vēlas spēlēt. Atkārtots balsojums aizstāj tavu iepriekšējo.</p>
       <form id="vote-form" novalidate autocomplete="off">
-        <label class="f vote-team">Komandas nosaukums
-          <span class="hint">Tas pats nosaukums, ar kuru komanda pieteicās.</span>
-          <input type="text" name="voteTeam" id="vote-team" maxlength="24" placeholder="piem., Vilki" aria-describedby="err-voteTeam">
+        <label class="f vote-team">Activision ID
+          <span class="hint">Tas pats Activision ID, ar kuru pieteicies turnīram.</span>
+          <input type="text" name="voteTeam" id="vote-team" maxlength="32" placeholder="piem., Niks#1234567" aria-describedby="err-voteTeam">
           <span class="err" id="err-voteTeam"></span>
         </label>
         <div class="map-grid" id="map-grid" role="group" aria-label="Kartes"></div>
@@ -962,16 +962,16 @@ const MAPS = [
 const MAX_PICKS = 3;
 
 /* Datu slānis karšu balsīm — Supabase RPC.
- * list() -> [{ id, votes, teamsVoted }]
- * vote(teamName, mapIds) -> { ok: true, team, replaced } vai { ok: false, code }
- * Serveris pārbauda, ka komanda ir pieteikta; viens balsu komplekts uz komandu, atkārtots balsojums aizstāj. */
+ * list() -> [{ id, votes, playersVoted }]
+ * vote(player, mapIds) -> { ok: true, replaced } vai { ok: false, code }
+ * Serveris pārbauda, ka spēlētājs ir pieteikts; viens balsu komplekts uz spēlētāju, atkārtots balsojums aizstāj. */
 const MapVoteStore = {
   async list() {
-    const rows = await rpc("kos_map_results");
-    return rows.map(r => ({ id: r.map_id, votes: Number(r.votes) || 0, teamsVoted: Number(r.teams_voted) || 0 }));
+    const rows = await rpc("kos_player_map_results");
+    return rows.map(r => ({ id: r.map_id, votes: Number(r.votes) || 0, playersVoted: Number(r.players_voted) || 0 }));
   },
-  async vote(teamName, mapIds) {
-    return rpc("kos_vote_maps", { team_name: teamName, maps: [...new Set(mapIds || [])] });
+  async vote(player, mapIds) {
+    return rpc("kos_vote_player_maps", { player: player, maps: [...new Set(mapIds || [])] });
   }
 };
 
@@ -1019,13 +1019,13 @@ async function renderVotes() {
   try { results = await MapVoteStore.list(); } catch (e) { failed = true; }
   const counts = Object.fromEntries(MAPS.map(m => [m.id, 0]));
   results.forEach(r => { if (r.id in counts) counts[r.id] = r.votes; });
-  const voted = results.length ? results[0].teamsVoted : 0;
+  const voted = results.length ? results[0].playersVoted : 0;
   const order = MAPS.map((m, i) => ({ ...m, i, c: counts[m.id] })).sort((a, b) => b.c - a.c || a.i - b.i);
   const max = Math.max(1, ...order.map(o => o.c));
   $("#res-sub").textContent = failed
     ? "Neizdevās ielādēt rezultātus. Pārbaudi interneta savienojumu un pārlādē lapu."
     : voted
-    ? "Nobalsoja: " + voted + " " + teamsWord(voted) + ". Katra izvēle dod kartei 1 balsi."
+    ? "Kopā nodotās balsis: " + voted + ". Katra izvēle dod kartei 1 balsi."
     : "Vēl nav nevienas balss.";
   const ol = $("#res-list"); ol.textContent = "";
   order.forEach((o, idx) => {
@@ -1041,11 +1041,12 @@ async function renderVotes() {
 }
 
 const VOTE_ERRORS = {
-  not_registered: "Šī komanda nav pieteikta. Vispirms piesakiet komandu augstāk.",
+  not_registered: "Šis Activision ID nav pieteikts. Vispirms piesakies kā komanda vai solo.",
   no_maps: "Izvēlies vismaz 1 karti.",
   too_many: "Var izvēlēties ne vairāk kā 3 kartes.",
   bad_map: "Nezināma karte.",
   network: "Nav savienojuma ar serveri. Pārbaudi internetu un mēģini vēlreiz.",
+  full: "Neizdevās saglabāt balsi. Sazinies ar organizatoru.",
   error: "Neizdevās saglabāt balsi. Mēģini vēlreiz."
 };
 
@@ -1053,7 +1054,7 @@ voteForm.addEventListener("submit", async (ev) => {
   ev.preventDefault();
   showVoteMsg(""); setVoteErr("");
   const team = clean($("#vote-team").value);
-  if (!team) { setVoteErr("Ieraksti savas komandas nosaukumu."); $("#vote-team").focus(); return; }
+  if (!team) { setVoteErr("Ieraksti savu Activision ID."); $("#vote-team").focus(); return; }
   if (!picks.size) { showVoteMsg(VOTE_ERRORS.no_maps, "bad"); return; }
   $("#vote-btn").disabled = true;
   let res;
@@ -1061,8 +1062,8 @@ voteForm.addEventListener("submit", async (ev) => {
   $("#vote-btn").disabled = false;
   if (res.ok) {
     showVoteMsg(res.replaced
-      ? "Komandas “" + res.team + "” balsojums ir atjaunināts."
-      : "Paldies! Komandas “" + res.team + "” balss ir saglabāta.", "ok");
+      ? "Tavs balsojums ir atjaunināts."
+      : "Paldies! Tava balss ir saglabāta.", "ok");
   } else {
     showVoteMsg(VOTE_ERRORS[res.code] || VOTE_ERRORS.error, "bad");
     if (res.code === "not_registered") setVoteErr(VOTE_ERRORS.not_registered);
