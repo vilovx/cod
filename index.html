@@ -389,7 +389,7 @@ footer p { margin: .25rem 0; }
 
     <section class="card bracket-sec" id="koks" aria-labelledby="koks-h">
       <h2 id="koks-h">Turnīra koks</h2>
-      <p class="bk-note">16 komandas · izslēgšanas turnīrs · Bo1. Komandas kokā tiek ievietotas pieteikšanās secībā; tukšās vietas ir “TBD”.</p>
+      <p class="bk-note">16 komandas · izslēgšanas turnīrs · Bo1. Komandas kokā tiks ievietotas pēc reģistrācijas beigām.</p>
       <div class="bk-scroll" id="bk-scroll" tabindex="0" aria-label="Turnīra koks, ritināms uz sāniem">
         <div class="bk-grid" id="bk-grid"></div>
       </div>
@@ -782,10 +782,10 @@ function renderBracket(teams) {
       for (let s = 0; s < 2; s++) {
         const row = document.createElement("div");
         const seed = m * 2 + s;
-        const name = ri === 0 ? slots[seed] : null;
+        const name = null; /* pagaidām kokā tikai vietu numuri */
         row.className = "bk-s" + (name ? "" : " tbd");
         const sd = document.createElement("span"); sd.className = "sd"; sd.textContent = ri === 0 ? String(seed + 1) : "";
-        const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = name || "TBD";
+        const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = name || "";
         if (name) nm.title = name;
         row.append(sd, nm); el.append(row);
       }
@@ -795,7 +795,7 @@ function renderBracket(teams) {
   const ch = document.createElement("div");
   ch.className = "bk-champ"; ch.style.gridColumn = "5"; ch.style.gridRow = "2 / span 16";
   const cl = document.createElement("span"); cl.className = "cl"; cl.textContent = "Čempions";
-  const cn = document.createElement("span"); cn.className = "cn"; cn.textContent = "TBD";
+  const cn = document.createElement("span"); cn.className = "cn"; cn.textContent = "👑";
   ch.append(cl, cn); grid.append(ch);
 }
 
