@@ -581,7 +581,7 @@ details.rules.tac > summary::before { content: "04 \00B7"; }
       <span class="fact"><b>Komandas:</b> līdz <span id="max-teams-hero">16</span></span>
     </div>
     <p class="date-note">Datums tiks paziņots, kad būs pieteikušās visas komandas, pēc kopējas vienošanās.</p>
-    <a class="reg-note" href="#pieteikties">Piesakies kā komanda vai solo. Solo spēlētājus sadalīsim komandās.</a>
+    <a class="reg-note" href="#pieteikties">Piesakies kā komanda vai solo. Solo spēlētājiem pārinieks tiks iedalīts nejauši.</a>
   </section>
 
   <main>
@@ -638,7 +638,7 @@ details.rules.tac > summary::before { content: "04 \00B7"; }
           <h3>Solo spēlētāji</h3>
           <span class="count" id="solo-count"></span>
         </div>
-        <p class="lead">Šos spēlētājus sadalīsim komandās.</p>
+        <p class="lead">Solo spēlētājiem pārinieks tiks iedalīts nejauši.</p>
         <ol class="teams solo-list" id="solo-list"></ol>
         <p class="empty" id="solo-empty">Ielādē solo spēlētājus…</p>
       </div>
@@ -669,7 +669,7 @@ details.rules.tac > summary::before { content: "04 \00B7"; }
       <summary data-idx="04">Noteikumi</summary>
       <div class="card rules-body tac">
         <ul>
-          <li>Formāts: <b>2v2</b>, režīms <b>Search and Destroy</b>.</li>
+          <li>Formāts: <b>2v2</b>, režīms <b>Search and Destroy</b>. Solo spēlētājiem pārinieks tiks iedalīts nejauši.</li>
           <li>Spēle: Call of Duty: Modern Warfare 4 (MW4).</li>
           <li>Aizliegts: <span class="banned">RPG</span> un <span class="banned">Smoke wall</span>.</li>
           <li>Aizliegts arī:
@@ -1337,7 +1337,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
     p1Text.textContent = solo ? "Tavs niks\n            " : originalP1;
     q("#reg-h").textContent = solo ? "Pieteikties solo" : "Pieteikt komandu";
     lead.textContent = solo
-      ? "Pieteikšanās vienam spēlētājam. Solo spēlētājus sadalīsim komandās."
+      ? "Pieteikšanās vienam spēlētājam. Solo spēlētājiem pārinieks tiks iedalīts nejauši."
       : "Piesakies kā komanda vai solo. Komandā ir 2 spēlētāji.";
     teamBtn.hidden = solo; soloBtn.hidden = !solo;
   }
@@ -1380,7 +1380,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
     catch (x) { res = { ok: false, code: x.code === "network" ? "network" : "error" }; }
     if (res && res.ok) {
       form.reset();
-      show("Tu esi pieteicies solo! Mēs tevi pievienosim komandai. Tiekamies turnīrā.", "ok");
+      show("Tu esi pieteicies solo! Pārinieks tev tiks iedalīts nejauši. Tiekamies turnīrā.", "ok");
       soloCount = Math.min(32, soloCount + 1);
     } else {
       const errors = {
