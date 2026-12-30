@@ -557,7 +557,7 @@ details.rules.tac > summary::before { content: "04 \00B7"; }
 #pieteikties .pair.solo { grid-template-columns: 1fr; }
 .solo-list-wrap { margin-top: 1.15rem; padding-top: 1rem; border-top: 1px solid #3a4258; }
 .tac .solo-list-wrap h3 { margin: 0; font: 600 1.15rem/1.2 var(--display); text-transform: uppercase; letter-spacing: .06em; color: #f1f3fa; }
-.tac .solo-list-wrap > .lead { margin: .35rem 0 .8rem; }
+.tac .solo-list-wrap h3 { margin-bottom: .8rem; }
 .solo-list li span:last-child { overflow-wrap: anywhere; min-width: 0; }
 #pieteikties [hidden], .solo-list-wrap [hidden] { display: none !important; }
 </style>
@@ -636,9 +636,7 @@ details.rules.tac > summary::before { content: "04 \00B7"; }
       <div class="solo-list-wrap" id="solo-speletaji">
         <div class="teams-head">
           <h3>Solo spēlētāji</h3>
-          <span class="count" id="solo-count"></span>
         </div>
-        <p class="lead">Solo spēlētājiem pārinieks tiks iedalīts nejauši.</p>
         <ol class="teams solo-list" id="solo-list"></ol>
         <p class="empty" id="solo-empty">Ielādē solo spēlētājus…</p>
       </div>
@@ -1311,7 +1309,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
   const originalP1 = p1Text.textContent;
   const lead = section.querySelector(".lead");
   const modeButtons = Array.from(section.querySelectorAll(".reg-toggle button"));
-  let mode = "team", busy = false, soloLoaded = false, soloCount = 0, soloSeq = 0;
+  let mode = "team", busy = false, soloLoaded = false, soloSeq = 0;
 
   const clean = s => String(s || "").trim().replace(/\s+/g, " ");
   const nameRe = /^[\p{L}\p{N} _.\-#\[\]()]+$/u;
@@ -1324,9 +1322,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
   function show(text, kind) { formMsg.textContent = text || ""; formMsg.className = "msg" + (kind ? " " + kind : ""); }
 
   function soloAvailability() {
-    const full = soloCount >= 32;
-    soloBtn.disabled = busy || full;
-    soloBtn.textContent = full ? "Visas solo vietas aizņemtas" : "Pieteikties solo";
+    soloBtn.disabled = busy;
   }
   function setMode(next) {
     mode = next;
@@ -1381,7 +1377,6 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
     if (res && res.ok) {
       form.reset();
       show("Tu esi pieteicies solo! Pārinieks tev tiks iedalīts nejauši. Tiekamies turnīrā.", "ok");
-      soloCount = Math.min(32, soloCount + 1);
     } else {
       const errors = {
         duplicate_player: ["p1", "Šis spēlētājs jau ir pieteikts komandā."],
@@ -1392,7 +1387,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
       };
       const code = res && res.code;
       if (errors[code]) { err(errors[code][0], errors[code][1]); show(errors[code][1], "bad"); }
-      else if (code === "full") show("Diemžēl visas 32 solo vietas ir aizņemtas.", "bad");
+      else if (code === "full") show("Diemžēl pašlaik nevar pieņemt vairāk solo pieteikumu.", "bad");
       else if (code === "network") show("Nav savienojuma ar serveri. Pārbaudi internetu un mēģini vēlreiz.", "bad");
       else show("Neizdevās saglabāt pieteikumu. Mēģini vēlreiz.", "bad");
     }
@@ -1408,17 +1403,15 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
       if (seq !== soloSeq) return;
       if (!Array.isArray(rows)) throw new Error("bad list");
       list.textContent = "";
-      rows.forEach((r, i) => {
+      rows.forEach((r) => {
         const li = document.createElement("li");
-        const n = document.createElement("span"); n.className = "n"; n.textContent = (i + 1) + ".";
         const nick = document.createElement("span"); nick.className = "t";
         nick.textContent = String(r.player || "").split("#")[0].trim();
-        list.append(li); li.append(n, nick);
+        list.append(li); li.append(nick);
       });
-      soloLoaded = true; soloCount = rows.length;
-      q("#solo-count").textContent = soloCount + "/32";
+      soloLoaded = true;
       empty.textContent = "Nav pieteicies neviens solo spēlētājs.";
-      empty.hidden = soloCount > 0;
+      empty.hidden = rows.length > 0;
       soloAvailability();
     } catch (e) {
       if (seq === soloSeq && !soloLoaded) {
