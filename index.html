@@ -217,28 +217,109 @@ footer p { margin: .25rem 0; }
 .res-list .rb i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--neon), var(--neon-2)); transition: width .3s; }
 .res-list li.top .rk { color: var(--warn); }
 
-/* Turnīra koks */
-.bracket-sec { margin-bottom: 1rem; }
+/* Turnīra koks — taktiskais HUD (v2) */
+.bracket-sec {
+  --bk-w: 176px; --bk-h: 60px; --bk-pitch: 76px; --bk-gap: 28px; --bk-cut: 9px;
+  --bk-line: #4a5470; --bk-edge: #3a4258; --bk-red: #b8404b; --bk-gold: #e8b95a;
+  --bk-mono: ui-monospace, "Cascadia Mono", Consolas, "Roboto Mono", "DejaVu Sans Mono", monospace;
+  position: relative; isolation: isolate; overflow: hidden;
+  background: linear-gradient(180deg, rgba(16,19,32,.95), rgba(10,12,22,.96));
+  margin-bottom: 1rem;
+}
+.bracket-sec::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 1px, transparent 1px 4px),
+    linear-gradient(rgba(160,175,210,.035) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(160,175,210,.035) 1px, transparent 1px) 0 0 / 24px 24px;
+}
+.bk-graffiti { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; color: #c9d0e6; opacity: .08; }
+.bk-graffiti.bk-g-wide { display: none; }
+.bk-graffiti .g-red { color: #ff6b75; }
 .bracket-sec h2 { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; font-size: 1.45rem; margin: 0 0 .2rem; }
-.bk-note { color: var(--muted); font-size: .86rem; margin: 0 0 .8rem; }
-.bk-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: .2rem 0 .6rem; scrollbar-color: #3a4078 transparent; }
-.bk-grid { display: grid; grid-template-columns: repeat(4, 150px) 120px; grid-template-rows: repeat(16, 34px); column-gap: 22px; width: max-content; }
-.bk-rh { align-self: end; font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--neon); padding-bottom: .3rem; white-space: nowrap; }
-.bk-m { position: relative; align-self: stretch; display: flex; flex-direction: column; margin: 4px 0; border: 1px solid #2c3260; border-radius: 8px; background: #0b0d1c; overflow: visible; }
-.bk-s { flex: 1 1 0; display: flex; align-items: center; gap: .35rem; padding: 0 .45rem; font-size: .78rem; min-width: 0; }
-.bk-s + .bk-s { border-top: 1px solid #23284a; }
-.bk-s .sd { color: #6d74a3; font-size: .66rem; min-width: 1.1rem; font-variant-numeric: tabular-nums; }
-.bk-s .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
-.bk-s.tbd .nm { color: #6d74a3; font-weight: 500; font-style: italic; }
-.bk-m.has::before { content: ""; position: absolute; right: -12px; top: 50%; width: 12px; border-top: 1px solid #3a4078; }
-.bk-m.top::after { content: ""; position: absolute; right: -12px; top: 50%; height: calc(50% + 4px + var(--half, 0px)); border-right: 1px solid #3a4078; }
-.bk-m.bot::after { content: ""; position: absolute; right: -12px; bottom: 50%; height: calc(50% + 4px + var(--half, 0px)); border-right: 1px solid #3a4078; }
-.bk-m.fin::after { content: ""; position: absolute; right: -12px; top: 50%; width: 12px; border-top: 1px solid #3a4078; }
-.bk-m.in::before { content: ""; position: absolute; left: -11px; top: 50%; width: 11px; border-top: 1px solid #3a4078; }
-.bk-champ { align-self: center; text-align: center; border: 1px solid rgba(255,210,122,.5); border-radius: 10px; padding: .5rem .3rem; background: rgba(255,210,122,.07); }
-.bk-champ .cl { display: block; font-size: .66rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--warn); }
-.bk-champ .cn { display: block; font-family: var(--display); font-size: 1.05rem; color: var(--warn); font-style: italic; }
-.bk-hint { color: var(--muted); font-size: .76rem; margin: .2rem 0 0; }
+.bk-note { color: var(--muted); font-size: .86rem; margin: 0 0 1rem; }
+.bk-scroll {
+  overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  margin-inline: -8px; padding: 0 8px 10px; scroll-padding-inline: 8px; scrollbar-width: thin; scrollbar-color: #3a4258 transparent;
+}
+.bk-grid {
+  display: grid; grid-template-columns: repeat(5, var(--bk-w));
+  grid-template-rows: auto repeat(8, var(--bk-pitch));
+  column-gap: var(--bk-gap); width: max-content; margin-inline: auto;
+  --bk-w: clamp(140px, calc((100vw - 66px - var(--bk-gap)) / 2), 190px);
+}
+.bk-rh {
+  scroll-snap-align: start; display: flex; align-items: baseline; gap: 6px;
+  margin-bottom: 10px; padding: 0 0 7px; border-bottom: 1px solid #2c3347; position: relative;
+  font: 600 13px/1.2 var(--display); text-transform: uppercase; letter-spacing: .09em; color: #dfe3f0; white-space: nowrap;
+}
+.bk-rh::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 22px; height: 2px; background: var(--bk-red); }
+.bk-rh .bk-rn { font: 700 11px/1 var(--bk-mono); letter-spacing: 0; color: #e0707a; }
+.bk-rh .bk-dot { color: #6b7490; }
+.bk-rh.bk-rh-gold { color: var(--bk-gold); }
+.bk-rh.bk-rh-gold::after { background: var(--bk-gold); }
+.bk-cell { position: relative; display: flex; align-items: center; }
+.bk-cell::before, .bk-cell::after { content: ""; position: absolute; pointer-events: none; border: 0 solid var(--bk-line); }
+.bk-up::after { left: 100%; top: 50%; bottom: 0; width: calc(var(--bk-gap) / 2); border-top-width: 1px; border-right-width: 1px; }
+.bk-dn::after { left: 100%; top: 0; bottom: calc(50% - 1px); width: calc(var(--bk-gap) / 2); border-bottom-width: 1px; border-right-width: 1px; }
+.bk-in::before { right: 100%; top: 50%; width: calc(var(--bk-gap) / 2); border-top-width: 1px; }
+.bk-fin::after { left: 100%; top: 50%; width: var(--bk-gap); border-top: 1px solid rgba(232,185,90,.55); }
+.bk-m {
+  position: relative; width: 100%; height: var(--bk-h); padding: 1px; background: var(--bk-edge);
+  clip-path: polygon(0 0, calc(100% - var(--bk-cut)) 0, 100% var(--bk-cut), 100% 100%, var(--bk-cut) 100%, 0 calc(100% - var(--bk-cut)));
+}
+.bk-body {
+  position: relative; height: 100%; display: grid; grid-template-rows: 1fr 1fr;
+  background: #191e2d;
+  clip-path: polygon(0 0, calc(100% - var(--bk-cut) + .4px) 0, 100% calc(var(--bk-cut) - .4px), 100% 100%, calc(var(--bk-cut) - .4px) 100%, 0 calc(100% - var(--bk-cut) + .4px));
+}
+.bk-body::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #9E3039; }
+.bk-s { display: flex; align-items: center; gap: 8px; padding: 0 10px 0 13px; min-width: 0; min-height: 0; line-height: 1; }
+.bk-body::after { content: ""; position: absolute; left: 3px; right: 46px; top: 50%; height: 1px; background: rgba(255,255,255,.08); }
+.bk-tag { font: 600 11px/1 var(--bk-mono); text-transform: uppercase; letter-spacing: .08em; color: #8f98b3; }
+.bk-num { font: 600 16px/1 var(--display); letter-spacing: .06em; color: #f1f3fa; font-variant-numeric: tabular-nums; }
+.bk-nm { font: 600 13px/1.2 var(--font); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bk-empty { width: 18px; height: 2px; background: #3d465f; }
+.bk-later .bk-m { background: #2c3347; }
+.bk-later .bk-body { background: #141824; }
+.bk-later .bk-body::before { background: #4a5470; }
+.bk-fin .bk-m { background: #5a4a2e; }
+.bk-fin .bk-body::before { background: #a8823c; }
+.bk-id {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  font: 600 10px/1 var(--bk-mono); letter-spacing: .06em; color: #7d86a3;
+}
+.bk-champ-cell { filter: drop-shadow(0 0 10px rgba(232,185,90,.3)); }
+.bk-champ { background: linear-gradient(135deg, #f0c96e, #8a6a2c); }
+.bk-champ .bk-body {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: linear-gradient(135deg, #2b2416, #17151a 75%);
+}
+.bk-champ .bk-body::before { background: var(--bk-gold); }
+.bk-champ .bk-body::after { display: none; }
+.bk-crown { width: 30px; height: 30px; color: var(--bk-gold); flex: none; }
+.bk-cl { font: 600 15px/1 var(--display); text-transform: uppercase; letter-spacing: .1em; color: #f0c96e; }
+.bk-hint { color: var(--muted); font-size: .76rem; margin: .4rem 0 0; }
+@media (max-width: 639px) {
+  .bk-rh { flex-direction: column; justify-content: flex-end; gap: 4px; letter-spacing: .07em; }
+  .bk-rh .bk-dot { display: none; }
+  .bk-cl { font-size: 14px; letter-spacing: .08em; }
+  .bk-crown { width: 26px; height: 26px; }
+}
+@media (min-width: 640px) {
+  .bk-grid { --bk-w: 180px; --bk-gap: 32px; }
+}
+@media (min-width: 700px) {
+  .bk-graffiti.bk-g-wide { display: block; }
+  .bk-graffiti.bk-g-tall { display: none; }
+}
+@media (min-width: 1200px) {
+  .bracket-sec { width: 1160px; margin-left: calc(50% - 580px); padding: 24px 28px 20px; }
+  .bk-grid { --bk-w: 188px; --bk-gap: 40px; }
+  .bk-scroll { scroll-snap-type: none; overflow: visible; padding: 0; margin: 0; }
+  .bk-hint { display: none; }
+}
 
 /* Čempioni / pjedestāls */
 .podium-card { position: relative; overflow: hidden; }
@@ -752,9 +833,8 @@ syncPicks();
 
 
 /* =====================================================================
- * TURNĪRA KOKS — 16 komandu izslēgšanas turnīrs
- * 1. kārta: pieteiktās komandas pieteikšanās secībā (1. pret 2., 3. pret 4. ...), pārējās vietas "TBD".
- * Nākamās kārtas: "TBD" (rezultātu vēl nav).
+ * TURNĪRA KOKS — 16 komandu izslēgšanas turnīrs (taktiskais HUD)
+ * Pagaidām 1. kārtā tikai vietu numuri 01–16, nākamajās kārtās tukšas vietas.
  * ===================================================================== */
 const BK_ROUNDS = [
   { name: "1/8 fināli", matches: 8 },
@@ -763,41 +843,83 @@ const BK_ROUNDS = [
   { name: "Fināls", matches: 1 }
 ];
 
+/* Pašu zīmēta grafiti tekstūra (SVG) aiz turnīra koka */
+const BK_GRAFFITI =
+  '<svg class="bk-graffiti bk-g-wide" viewBox="0 0 1160 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
+  '<defs><filter id="bk-spray-wide" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6"/></filter><filter id="bk-mist-wide" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="16"/></filter></defs>' +
+  '<g fill="currentColor" filter="url(#bk-mist-wide)" opacity=".6"><ellipse cx="960" cy="250" rx="150" ry="70"/><ellipse class="g-red" cx="700" cy="250" rx="130" ry="60"/></g>' +
+  '<g filter="url(#bk-spray-wide)" fill="currentColor">' +
+  '<g transform="translate(900 160) rotate(7) scale(.85)"><path d="M0 150 L-14 40 L52 92 L92 10 L132 92 L198 40 L184 150 Z M0 166 H184 V188 H0 Z"/><path d="M30 186 v60 a6 6 0 0 0 12 0 v-60z M120 186 v90 a5 5 0 0 0 10 0 v-90z M160 186 v36 a4 4 0 0 0 8 0 v-36z"/></g>' +
+  '<g class="g-red" transform="translate(660 180) rotate(-9) scale(.75)" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M20 0 L0 130 L80 118"/><path d="M95 8 L130 120 L190 -10"/><path d="M-20 165 C60 140 150 150 220 120 L200 112 M220 120 L204 138" stroke-width="10"/></g>' +
+  '<g transform="translate(600 690) rotate(-3) scale(.86)"><text x="0" y="0" font-family="Oswald, Impact, sans-serif" font-weight="700" font-size="92" letter-spacing="4">KINGS OF SND</text><path d="M8 -6 v56 a5 5 0 0 0 10 0 v-56z M150 -6 v34 a4 4 0 0 0 8 0 v-34z M300 -6 v74 a5 5 0 0 0 10 0 v-74z M440 -6 v44 a4 4 0 0 0 8 0 v-44z"/></g>' +
+  '<g transform="translate(520 370) rotate(-6) scale(.6)"><path fill-rule="evenodd" d="M20 0 L62 48 H98 L140 0 L146 80 L170 112 L140 124 L150 146 L112 150 L80 196 L48 150 L10 146 L20 124 L-10 112 L14 80 Z M40 92 L68 104 L50 112 Z M120 92 L92 104 L110 112 Z M68 160 H92 L80 176 Z"/></g>' +
+  '<g transform="translate(150 420)" fill="none" stroke="currentColor" stroke-width="8"><circle r="54"/><path d="M0 -80 V-30 M0 30 V80 M-80 0 H-30 M30 0 H80"/></g>' +
+  '<g class="g-red" transform="translate(330 700) scale(.7)"><path d="M0 40 L30 0 H56 L26 40Z M50 40 L80 0 H106 L76 40Z M100 40 L130 0 H156 L126 40Z M150 40 L180 0 H206 L176 40Z"/></g>' +
+  '<g><circle cx="880" cy="170" r="5"/><circle cx="1090" cy="330" r="4"/><circle cx="1100" cy="312" r="6"/><circle cx="590" cy="330" r="4"/><circle cx="540" cy="670" r="5"/></g>' +
+  '</g></svg>' +
+  '<svg class="bk-graffiti bk-g-tall" viewBox="0 0 360 840" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
+  '<defs><filter id="bk-spray-tall" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6"/></filter><filter id="bk-mist-tall" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="16"/></filter></defs>' +
+  '<g fill="currentColor" filter="url(#bk-mist-tall)" opacity=".6"><ellipse cx="250" cy="280" rx="110" ry="60"/><ellipse class="g-red" cx="110" cy="620" rx="100" ry="60"/></g>' +
+  '<g filter="url(#bk-spray-tall)" fill="currentColor">' +
+  '<g transform="translate(190 210) rotate(8) scale(.7)"><path d="M0 150 L-14 40 L52 92 L92 10 L132 92 L198 40 L184 150 Z M0 166 H184 V188 H0 Z"/><path d="M30 186 v60 a6 6 0 0 0 12 0 v-60z M120 186 v90 a5 5 0 0 0 10 0 v-90z M160 186 v36 a4 4 0 0 0 8 0 v-36z"/></g>' +
+  '<g class="g-red" transform="translate(60 560) rotate(-9) scale(.6)" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M20 0 L0 130 L80 118"/><path d="M95 8 L130 120 L190 -10"/><path d="M-20 165 C60 140 150 150 220 120 L200 112 M220 120 L204 138" stroke-width="10"/></g>' +
+  '<g transform="translate(30 735) rotate(-4) scale(.52)"><text x="0" y="0" font-family="Oswald, Impact, sans-serif" font-weight="700" font-size="92" letter-spacing="4">KINGS OF SND</text><path d="M8 -6 v56 a5 5 0 0 0 10 0 v-56z M150 -6 v34 a4 4 0 0 0 8 0 v-34z M300 -6 v74 a5 5 0 0 0 10 0 v-74z M440 -6 v44 a4 4 0 0 0 8 0 v-44z"/></g>' +
+  '<g transform="translate(40 250) rotate(-8) scale(.6)"><path fill-rule="evenodd" d="M20 0 L62 48 H98 L140 0 L146 80 L170 112 L140 124 L150 146 L112 150 L80 196 L48 150 L10 146 L20 124 L-10 112 L14 80 Z M40 92 L68 104 L50 112 Z M120 92 L92 104 L110 112 Z M68 160 H92 L80 176 Z"/></g>' +
+  '<g transform="translate(270 600) scale(.7)" fill="none" stroke="currentColor" stroke-width="8"><circle r="54"/><path d="M0 -80 V-30 M0 30 V80 M-80 0 H-30 M30 0 H80"/></g>' +
+  '<g><circle cx="180" cy="200" r="4"/><circle cx="330" cy="390" r="4"/><circle cx="40" cy="680" r="3"/></g>' +
+  '</g></svg>';
+
+function bkEl(tag, cls, text) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text != null) el.textContent = text;
+  return el;
+}
+const bkPad = (n) => String(n).padStart(2, "0");
+
 function renderBracket(teams) {
   const grid = $("#bk-grid");
+  const sec = grid.closest(".bracket-sec");
+  if (sec && !sec.querySelector(".bk-graffiti")) sec.insertAdjacentHTML("afterbegin", BK_GRAFFITI);
   grid.textContent = "";
-  const slots = [];
-  for (let i = 0; i < CONFIG.MAX_TEAMS; i++) slots.push(teams[i] ? teams[i].team : null);
+  let matchNo = 0;
   BK_ROUNDS.forEach((r, ri) => {
-    const h = document.createElement("div");
-    h.className = "bk-rh"; h.textContent = r.name;
+    const h = bkEl("div", "bk-rh");
+    h.append(bkEl("span", "bk-rn", "R" + (ri + 1)), bkEl("span", "bk-dot", "·"), bkEl("span", null, r.name));
     h.style.gridColumn = String(ri + 1); h.style.gridRow = "1";
     grid.append(h);
-    const span = 16 / r.matches;
+    const span = 8 / r.matches;
+    const isFinal = ri === BK_ROUNDS.length - 1;
     for (let m = 0; m < r.matches; m++) {
-      const el = document.createElement("div");
-      el.className = "bk-m" + (ri < BK_ROUNDS.length - 1 ? " has " + (m % 2 === 0 ? "top" : "bot") : " fin") + (ri > 0 ? " in" : "");
-      el.style.gridColumn = String(ri + 1);
-      el.style.gridRow = (2 + m * span) + " / span " + span;
-      el.style.setProperty("--half", ((span / 2) * 34) + "px");
+      matchNo++;
+      const cell = bkEl("div", "bk-cell " + (isFinal ? "bk-fin" : (m % 2 === 0 ? "bk-up" : "bk-dn")) + (ri > 0 ? " bk-in bk-later" : ""));
+      cell.style.gridColumn = String(ri + 1);
+      cell.style.gridRow = (2 + m * span) + " / span " + span;
+      const card = bkEl("div", "bk-m");
+      const body = bkEl("div", "bk-body");
       for (let s = 0; s < 2; s++) {
-        const row = document.createElement("div");
-        const seed = m * 2 + s;
+        const row = bkEl("div", "bk-s");
         const name = null; /* pagaidām kokā tikai vietu numuri */
-        row.className = "bk-s" + (name ? "" : " tbd");
-        const sd = document.createElement("span"); sd.className = "sd"; sd.textContent = ri === 0 ? String(seed + 1) : "";
-        const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = name || "";
-        if (name) nm.title = name;
-        row.append(sd, nm); el.append(row);
+        if (name) { const nm = bkEl("span", "bk-nm", name); nm.title = name; row.append(nm); }
+        else if (ri === 0) row.append(bkEl("span", "bk-tag", "Vieta"), bkEl("span", "bk-num", bkPad(m * 2 + s + 1)));
+        else row.append(bkEl("span", "bk-empty"));
+        body.append(row);
       }
-      grid.append(el);
+      body.append(bkEl("span", "bk-id", "M" + bkPad(matchNo)));
+      card.append(body); cell.append(card); grid.append(cell);
     }
   });
-  const ch = document.createElement("div");
-  ch.className = "bk-champ"; ch.style.gridColumn = "5"; ch.style.gridRow = "2 / span 16";
-  const cl = document.createElement("span"); cl.className = "cl"; cl.textContent = "Čempions";
-  const cn = document.createElement("span"); cn.className = "cn"; cn.textContent = "👑";
-  ch.append(cl, cn); grid.append(ch);
+  const hh = bkEl("div", "bk-rh bk-rh-gold");
+  hh.append(bkEl("span", null, "Uzvarētājs"));
+  hh.style.gridColumn = "5"; hh.style.gridRow = "1";
+  const cc = bkEl("div", "bk-cell bk-champ-cell");
+  cc.style.gridColumn = "5"; cc.style.gridRow = "2 / span 8";
+  const ch = bkEl("div", "bk-m bk-champ");
+  const cb = bkEl("div", "bk-body");
+  cb.innerHTML = '<svg class="bk-crown" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M5 22 3 9l7.5 5.5L16 6l5.5 8.5L29 9l-2 13z"/><path d="M5 24h22v3H5z"/></svg>';
+  cb.append(bkEl("span", "bk-cl", "Čempions"));
+  ch.append(cb); cc.append(ch);
+  grid.append(hh, cc);
 }
 
 renderBracket([]);
