@@ -549,7 +549,7 @@ function render(teams) {
     const ps = document.createElement("span"); ps.className = "p"; ps.textContent = publicNick(t.p1) + " · " + publicNick(t.p2);
     box.append(name, ps); li.append(num, box); ol.append(li);
   });
-  $("#team-empty").textContent = "Vēl nav pieteikta neviena komanda. Esi pirmie!";
+  $("#team-empty").textContent = "Nav pieteikusies neviena komanda.";
   $("#team-empty").hidden = n > 0;
   const full = n >= max;
   $("#reg-btn").disabled = full;
