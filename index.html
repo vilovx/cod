@@ -312,9 +312,9 @@ footer p { margin: .25rem 0; }
             <span class="err" id="err-p2"></span>
           </label>
         </div>
-        <label class="f">Kontakts (Discord niks)
-          <span class="hint">Netiek rādīts publiski — tikai saziņai par turnīru.</span>
-          <input type="text" name="contact" maxlength="40" placeholder="piem., vilks_lv" aria-describedby="err-contact">
+        <label class="f">Kontakts (Discord vai cits)
+          <span class="hint">Discord, Instagram, telefons vai e-pasts — redzēs tikai organizators.</span>
+          <input type="text" name="contact" maxlength="60" placeholder="piem., vilks_lv" aria-describedby="err-contact">
           <span class="err" id="err-contact"></span>
         </label>
         <div class="hp" aria-hidden="true"><label>Neaizpildi <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -499,6 +499,8 @@ function showMsg(text, kind) { msg.textContent = text || ""; msg.className = "ms
 
 const clean = (s) => String(s || "").trim().replace(/\s+/g, " ");
 const NAME_RE = /^[\p{L}\p{N} _.\-#\[\]()]+$/u;
+/* Kontakts: jebkurš saprātīgs kontakts (Discord, e-pasts, telefons, Instagram); noraida vadības un < > rakstzīmes. */
+const CONTACT_BAD_RE = /[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u2069<>]/;
 
 function validate(v) {
   const e = {};
@@ -511,11 +513,16 @@ function validate(v) {
     else if (!NAME_RE.test(v[k])) e[k] = "Nikā ir neatļautas rakstzīmes.";
   }
   if (!e.p1 && !e.p2 && norm(v.p1) === norm(v.p2)) e.p2 = "Abiem spēlētājiem jābūt dažādiem.";
-  if (!v.contact) e.contact = "Ieraksti Discord niku saziņai.";
-  else if (v.contact.length < 2) e.contact = "Discord nikam jābūt vismaz 2 simboliem.";
+  if (!v.contact) e.contact = "Ieraksti kontaktu saziņai (Discord, Instagram, telefons vai e-pasts).";
+  else if (v.contact.length < 2) e.contact = "Kontaktam jābūt vismaz 2 simboliem.";
+  else if (v.contact.length > 60) e.contact = "Kontakts drīkst būt līdz 60 simboliem.";
+  else if (CONTACT_BAD_RE.test(v.contact)) e.contact = "Kontaktā ir neatļautas rakstzīmes.";
   if (!v.agree) e.agree = "Lai pieteiktos, jāpiekrīt noteikumiem.";
   return e;
 }
+
+/* Publiski rāda tikai niku bez Activision ID taga: "Niks#1234567" -> "Niks". Serveris jau atgriež niku bez taga. */
+const publicNick = (s) => { const t = String(s || ""); const i = t.indexOf("#"); return (i < 0 ? t : t.slice(0, i)).trim(); };
 
 function render(teams) {
   const n = teams.length, max = CONFIG.MAX_TEAMS;
@@ -528,7 +535,7 @@ function render(teams) {
     const num = document.createElement("span"); num.className = "n"; num.textContent = (i + 1) + ".";
     const box = document.createElement("span");
     const name = document.createElement("span"); name.className = "t"; name.textContent = t.team;
-    const ps = document.createElement("span"); ps.className = "p"; ps.textContent = t.p1 + " · " + t.p2;
+    const ps = document.createElement("span"); ps.className = "p"; ps.textContent = publicNick(t.p1) + " · " + publicNick(t.p2);
     box.append(name, ps); li.append(num, box); ol.append(li);
   });
   $("#team-empty").textContent = "Vēl nav pieteikta neviena komanda. Esi pirmie!";
@@ -565,7 +572,7 @@ const ERRORS = {
   invalid_player1: "Nederīgs 1. spēlētāja niks (2–32 simboli, bez neatļautām rakstzīmēm).",
   invalid_player2: "Nederīgs 2. spēlētāja niks (2–32 simboli, bez neatļautām rakstzīmēm).",
   same_player: "Abiem spēlētājiem jābūt dažādiem.",
-  invalid_contact: "Nederīgs Discord niks (2–40 simboli).",
+  invalid_contact: "Nederīgs kontakts (2–60 simboli, bez < > rakstzīmēm).",
   not_agreed: "Lai pieteiktos, jāpiekrīt noteikumiem.",
   network: "Nav savienojuma ar serveri. Pārbaudi internetu un mēģini vēlreiz.",
   error: "Neizdevās saglabāt pieteikumu. Mēģini vēlreiz."
