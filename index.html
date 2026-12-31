@@ -575,6 +575,94 @@ details.rules.tac > summary::before { content: "04 \00B7"; }
 .hero .tagline::before, .hero .tagline::after {
   content: ""; display: block; width: 28px; height: 1px; flex: none; background: #e0404c;
 }
+
+/* Kopienas balsojums: 2v2 vai 3v3 */
+#formata-balsojums { scroll-margin-top: .75rem; background: linear-gradient(160deg, rgba(29,25,29,.95), rgba(12,15,24,.95) 55%, rgba(20,20,25,.95)); }
+#formata-balsojums[hidden], #formata-balsojums [hidden] { display: none !important; }
+#formata-balsojums .kv-2v2 { --kv: #ff665f; --kv-rgb: 255,70,62; }
+#formata-balsojums .kv-3v3 { --kv: #e8b95a; --kv-rgb: 232,185,90; }
+.kv-kicker { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .35rem .8rem; margin-bottom: .85rem; padding-bottom: .65rem; border-bottom: 1px solid #3b4050; font: 600 .65rem/1.3 var(--tac-mono); letter-spacing: .1em; color: #b8bfd0; }
+.kv-emblem { display: inline-flex; align-items: center; gap: .4rem; color: #e8b95a; }
+.kv-emblem svg { width: 22px; height: 18px; }
+#formata-balsojums h2 { font-size: clamp(1.45rem, 5.5vw, 1.9rem); line-height: 1.08; margin: 0 0 .6rem; text-wrap: balance; }
+#formata-balsojums .lead { line-height: 1.5; margin-bottom: 1rem; color: #c5cbda; }
+.kv-options { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+#formata-balsojums .kv-card {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; min-width: 0; margin: 0; padding: .55rem .5rem .55rem;
+  cursor: pointer; color: var(--kv); text-align: center; font-family: var(--display);
+  background: radial-gradient(ellipse at 50% 40%, rgba(var(--kv-rgb),.17), transparent 72%), #090c14;
+  border: 1px solid rgba(var(--kv-rgb),.48); border-top: 3px solid rgba(var(--kv-rgb),.8); border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  transition: transform .18s, border-color .18s, box-shadow .18s, background .18s;
+  -webkit-tap-highlight-color: transparent;
+}
+#formata-balsojums .kv-card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: repeating-linear-gradient(135deg, transparent 0 7px, rgba(255,255,255,.025) 7px 8px);
+}
+.kv-card-top { display: flex; width: 100%; justify-content: space-between; align-items: center; padding: 0 .15rem; font: 600 .62rem/1 var(--tac-mono); letter-spacing: .08em; color: #b8bfd0; }
+.kv-crown { width: 20px; height: 17px; color: var(--kv); opacity: .6; transition: transform .2s, opacity .2s; }
+.kv-art { display: block; width: 100%; height: auto; max-height: 150px; margin: .3rem 0 .15rem; filter: drop-shadow(0 0 5px rgba(var(--kv-rgb),.18)); transition: transform .2s, filter .2s; }
+.kv-label { display: flex; justify-content: center; align-items: baseline; gap: .25em; white-space: nowrap; font: 700 clamp(1.25rem, 5.3vw, 1.8rem)/1.15 var(--display); letter-spacing: .025em; text-transform: none; color: #f1f3fa; margin: .25rem 0 .5rem; font-style: italic; }
+.kv-label b { font-weight: 700; color: var(--kv); }
+.kv-dot { color: #8f97aa; }
+.kv-action { display: block; width: 100%; padding: .4rem .2rem; border: 1px solid rgba(var(--kv-rgb),.32); background: rgba(var(--kv-rgb),.08); color: #e6e9f2; font: 600 .78rem/1.2 var(--tac-mono); letter-spacing: .06em; text-transform: uppercase; }
+#formata-balsojums .kv-action-selected { display: none; }
+#formata-balsojums .kv-card[aria-pressed=true] { border-color: var(--kv); box-shadow: inset 0 0 0 1px var(--kv), inset 0 0 30px rgba(var(--kv-rgb),.24), 0 0 20px rgba(var(--kv-rgb),.25); background: radial-gradient(ellipse at 50% 40%, rgba(var(--kv-rgb),.29), transparent 80%), #0b0d14; }
+#formata-balsojums .kv-card[aria-pressed=true] .kv-action { background: var(--kv); border-color: var(--kv); color: #100d0d; font-weight: 800; }
+#formata-balsojums .kv-card[aria-pressed=true] .kv-action-default { display: none; }
+#formata-balsojums .kv-card[aria-pressed=true] .kv-action-selected { display: inline; }
+#formata-balsojums .kv-card[aria-pressed=true] .kv-crown { opacity: 1; transform: translateY(-2px) scale(1.12); }
+#formata-balsojums .kv-card:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+#formata-balsojums .kv-card[aria-disabled=true] { cursor: wait; }
+@media (hover: hover) {
+  #formata-balsojums .kv-card:hover { transform: translateY(-2px); border-color: var(--kv); box-shadow: inset 0 0 26px rgba(var(--kv-rgb),.2), 0 4px 18px rgba(var(--kv-rgb),.18); }
+  #formata-balsojums .kv-card:hover .kv-art { transform: scale(1.035); filter: drop-shadow(0 0 8px rgba(var(--kv-rgb),.45)); }
+}
+.kv-vs { position: absolute; z-index: 2; left: 50%; top: 44%; transform: translate(-50%,-50%) rotate(-5deg); width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid #6b7080; background: #10131c; color: #f1f3fa; font: italic 700 .78rem/1 var(--display); pointer-events: none; clip-path: polygon(25% 0,75% 0,100% 25%,100% 75%,75% 100%,25% 100%,0 75%,0 25%); border-radius: 0; }
+.kv-flash { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+#formata-balsojums .kv-card.kv-won { animation: kv-hit .5s cubic-bezier(.2,.8,.3,1); }
+#formata-balsojums .kv-card.kv-won .kv-flash::after { content: ""; position: absolute; inset: -20% -80%; background: linear-gradient(110deg, transparent 40%, rgba(255,255,255,.35) 50%, transparent 60%); animation: kv-sweep .65s ease-out both; }
+#kv-msg { margin: .75rem 0 0; font-size: .86rem; }
+#formata-balsojums #kv-msg:empty { display: none; }
+.kv-results { margin-top: .9rem; padding: .8rem; background: rgba(5,7,12,.8); border: 1px solid #3a4258; }
+.kv-results.kv-enter { animation: kv-reveal .4s ease-out both; }
+.kv-results-head { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; padding-bottom: .55rem; border-bottom: 1px dashed #3a4258; font: 600 .66rem/1.3 var(--tac-mono); letter-spacing: .08em; text-transform: uppercase; color: #b8bfd0; }
+.kv-score { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .4rem; padding: .65rem 0 .55rem; }
+.kv-score-side { display: flex; flex-direction: column; min-width: 0; }
+.kv-right { text-align: right; }
+.kv-score-side > span { font: 600 .9rem/1.2 var(--display); text-transform: uppercase; letter-spacing: .05em; color: #e6e9f2; }
+.kv-score-side b { font: 700 2.4rem/1 var(--display); color: var(--kv); font-variant-numeric: tabular-nums; }
+.kv-score-side small { font: 500 .72rem/1.4 var(--tac-mono); color: #b8bfd0; }
+.kv-score-mid { width: 30px; color: #b8bfd0; }
+.kv-score-mid svg { display: block; width: 100%; }
+.kv-tug { display: flex; height: 12px; gap: 2px; padding: 2px; background: #090c14; border: 1px solid #4a5470; margin: .2rem 0 .75rem; }
+.kv-tug i { display: block; width: 0; height: 100%; background: repeating-linear-gradient(90deg, var(--kv) 0 8px, rgba(var(--kv-rgb),.65) 8px 10px); transition: width .55s cubic-bezier(.2,.8,.3,1); }
+.kv-tug #kv-tug-2v2 { --kv: #ff665f; --kv-rgb: 255,70,62; }
+.kv-tug #kv-tug-3v3 { --kv: #e8b95a; --kv-rgb: 232,185,90; }
+.kv-row { display: grid; grid-template-columns: 2rem minmax(0,1fr) 3rem; align-items: center; gap: .5rem; margin-top: .45rem; font: 600 .75rem/1.2 var(--tac-mono); color: #e6e9f2; }
+.kv-row > span:last-child { text-align: right; color: var(--kv); }
+.kv-bar { position: relative; height: 10px; overflow: hidden; background: repeating-linear-gradient(90deg,#191e2b 0 7px,#0d1019 7px 10px); border: 1px solid #30384c; }
+.kv-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg,rgba(var(--kv-rgb),.55),var(--kv)); box-shadow: 0 0 8px rgba(var(--kv-rgb),.5); transition: width .55s cubic-bezier(.2,.8,.3,1); }
+.kv-bar::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg,transparent 0 7px,rgba(5,7,12,.8) 7px 10px); }
+#formata-balsojums .kv-change, #formata-balsojums .kv-note { margin: .7rem 0 0; color: #a7aec4; font-size: .76rem; line-height: 1.45; }
+@keyframes kv-hit { 0% { transform: scale(.96); } 45% { transform: scale(1.025); } 100% { transform: scale(1); } }
+@keyframes kv-sweep { from { transform: translateX(-55%); } to { transform: translateX(55%); } }
+@keyframes kv-reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 420px) {
+  .kv-options { gap: .45rem; }
+  #formata-balsojums .kv-card { padding: .5rem .35rem .4rem; }
+  .kv-label { font-size: 1.2rem; gap: .15em; letter-spacing: 0; }
+  .kv-results { padding: .65rem .5rem; }
+  .kv-kicker { font-size: .6rem; letter-spacing: .04em; }
+}
+@media (max-width: 340px) {
+  .kv-label { flex-wrap: wrap; white-space: normal; font-size: 1.15rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #formata-balsojums *, #formata-balsojums *::before, #formata-balsojums *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  #formata-balsojums .kv-card:hover, #formata-balsojums .kv-card:hover .kv-art { transform: none; }
+}
 </style>
 </head>
 <body>
@@ -604,6 +692,116 @@ details.rules.tac > summary::before { content: "04 \00B7"; }
   </section>
 
   <main>
+    <section class="card tac" id="formata-balsojums" aria-labelledby="kv-h">
+      <div class="kv-kicker" aria-hidden="true">
+        <span class="kv-emblem"><svg viewBox="0 0 48 40" fill="#e8b95a" focusable="false"><path d="M6 27 3 8l10.5 7.5L24 4l10.5 11.5L45 8l-3 19zM6 31h36v5H6z" transform="scale(1)" /></svg>KINGS OF SND</span>
+        <span>KOPIENAS BALSOJUMS</span>
+      </div>
+      <h2 id="kv-h">Formāts vēl nav akmenī kalts</h2>
+      <p class="lead" id="kv-lead">Gribam, lai šis būtu kopienas pasākums, kur visi sanākam kopā un izšaujamies savā starpā. Kādu formātu tu gribētu?</p>
+      <div class="kv-options" role="group" aria-labelledby="kv-h" aria-describedby="kv-lead">
+      <button class="kv-card kv-2v2" type="button" data-format="2v2" aria-pressed="false">
+        <span class="kv-card-top" aria-hidden="true"><span>LOADOUT 01</span><svg class="kv-crown" viewBox="0 0 48 40" fill="currentColor" focusable="false"><path d="M6 27 3 8l10.5 7.5L24 4l10.5 11.5L45 8l-3 19zM6 31h36v5H6z" transform="scale(1)" /></svg></span>
+        <svg class="kv-art" viewBox="0 0 200 124" aria-hidden="true" focusable="false">
+<g fill="none" stroke="currentColor" opacity=".23"><circle cx="100" cy="64" r="57"/><circle cx="100" cy="64" r="43" stroke-dasharray="3 5"/><path d="M0 64h200M100 0v124"/></g>
+<path d="M8 25V8h22m140 0h22v17M8 99v16h22m140 0h22V99" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".7"/>
+<g transform="translate(66 13) scale(0.96)" opacity="1">
+<path d="M-29 112v-22c0-13 9-18 18-21l11-5 11 5c9 3 18 8 18 21v22z" fill="#151923" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M-13 61h26l3 15-16 11-16-11z" fill="#0a0c12" stroke="currentColor" stroke-width="2"/>
+<path d="M-20 39c0-24 9-33 20-33s20 9 20 33l-2 23-10 14h-16L-18 62z" fill="#20242f" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M-22 36c0-23 9-32 22-32s22 9 22 32l4 3v5h-52v-5z" fill="currentColor" fill-opacity=".32" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-5 5h10v14H-5z" fill="currentColor" opacity=".85"/>
+<path d="M-19 46h38l-2 12-15 2-2-3-2 3-15-2z" fill="#080a10" stroke="currentColor" stroke-width="1.8"/>
+<path d="M-14 51h10m8 0h10" stroke="currentColor" stroke-width="3"/>
+<path d="M-16 63l16 5 16-5-3 8-5 5h-16l-5-5z" fill="#0d1017" stroke="currentColor" stroke-width="1.8"/>
+<path d="M-25 40h4v18h-5zm46 0h5v17h-5z" fill="#11141d" stroke="currentColor" stroke-width="2"/>
+<path d="M-29 94l12 3 5-17 12 10 12-10 5 17 12-3M-13 91l-3 21m29-21 3 21M-17 99h34v13h-34z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M-9 103h6v9h-6zm12 0h6v9H3z" fill="currentColor" opacity=".65"/>
+</g><g transform="translate(134 13) scale(0.96)" opacity="1">
+<path d="M-29 112v-22c0-13 9-18 18-21l11-5 11 5c9 3 18 8 18 21v22z" fill="#151923" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M-13 61h26l3 15-16 11-16-11z" fill="#0a0c12" stroke="currentColor" stroke-width="2"/>
+<path d="M-20 39c0-24 9-33 20-33s20 9 20 33l-2 23-10 14h-16L-18 62z" fill="#20242f" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M-22 36c0-23 9-32 22-32s22 9 22 32l4 3v5h-52v-5z" fill="currentColor" fill-opacity=".32" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-5 5h10v14H-5z" fill="currentColor" opacity=".85"/>
+<path d="M-19 46h38l-2 12-15 2-2-3-2 3-15-2z" fill="#080a10" stroke="currentColor" stroke-width="1.8"/>
+<path d="M-14 51h10m8 0h10" stroke="currentColor" stroke-width="3"/>
+<path d="M-16 63l16 5 16-5-3 8-5 5h-16l-5-5z" fill="#0d1017" stroke="currentColor" stroke-width="1.8"/>
+<path d="M-25 40h4v18h-5zm46 0h5v17h-5z" fill="#11141d" stroke="currentColor" stroke-width="2"/>
+<path d="M-29 94l12 3 5-17 12 10 12-10 5 17 12-3M-13 91l-3 21m29-21 3 21M-17 99h34v13h-34z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M-9 103h6v9h-6zm12 0h6v9H3z" fill="currentColor" opacity=".65"/>
+</g>
+<path d="M12 121h176" stroke="currentColor" opacity=".4"/>
+</svg>
+        <span class="kv-label" lang="en"><b>2v2</b> <span class="kv-dot">·</span> <span class="kv-name">Duo</span></span>
+        <span class="kv-action"><span class="kv-action-default">Izvēlēties</span><span class="kv-action-selected">✓ Izvēlēts</span></span>
+        <span class="kv-flash" aria-hidden="true"></span>
+      </button>
+      <button class="kv-card kv-3v3" type="button" data-format="3v3" aria-pressed="false">
+        <span class="kv-card-top" aria-hidden="true"><span>LOADOUT 02</span><svg class="kv-crown" viewBox="0 0 48 40" fill="currentColor" focusable="false"><path d="M6 27 3 8l10.5 7.5L24 4l10.5 11.5L45 8l-3 19zM6 31h36v5H6z" transform="scale(1)" /></svg></span>
+        <svg class="kv-art" viewBox="0 0 200 124" aria-hidden="true" focusable="false">
+<g fill="none" stroke="currentColor" opacity=".23"><circle cx="100" cy="64" r="57"/><circle cx="100" cy="64" r="43" stroke-dasharray="3 5"/><path d="M0 64h200M100 0v124"/></g>
+<path d="M8 25V8h22m140 0h22v17M8 99v16h22m140 0h22V99" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".7"/>
+<g transform="translate(38 25) scale(0.78)" opacity="0.78">
+<path d="M-29 112v-22c0-13 9-18 18-21l11-5 11 5c9 3 18 8 18 21v22z" fill="#151923" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M-13 61h26l3 15-16 11-16-11z" fill="#0a0c12" stroke="currentColor" stroke-width="2"/>
+<path d="M-20 39c0-24 9-33 20-33s20 9 20 33l-2 23-10 14h-16L-18 62z" fill="#20242f" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M-22 36c0-23 9-32 22-32s22 9 22 32l4 3v5h-52v-5z" fill="currentColor" fill-opacity=".32" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-5 5h10v14H-5z" fill="currentColor" opacity=".85"/>
+<path d="M-19 46h38l-2 12-15 2-2-3-2 3-15-2z" fill="#080a10" stroke="currentColor" stroke-width="1.8"/>
+<path d="M-14 51h10m8 0h10" stroke="currentColor" stroke-width="3"/>
+<path d="M-16 63l16 5 16-5-3 8-5 5h-16l-5-5z" fill="#0d1017" stroke="currentColor" stroke-width="1.8"/>
+<path d="M-25 40h4v18h-5zm46 0h5v17h-5z" fill="#11141d" stroke="currentColor" stroke-width="2"/>
+<path d="M-29 94l12 3 5-17 12 10 12-10 5 17 12-3M-13 91l-3 21m29-21 3 21M-17 99h34v13h-34z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M-9 103h6v9h-6zm12 0h6v9H3z" fill="currentColor" opacity=".65"/>
+</g><g transform="translate(162 25) scale(0.78)" opacity="0.78">
+<path d="M-29 112v-22c0-13 9-18 18-21l11-5 11 5c9 3 18 8 18 21v22z" fill="#151923" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M-13 61h26l3 15-16 11-16-11z" fill="#0a0c12" stroke="currentColor" stroke-width="2"/>
+<path d="M-20 39c0-24 9-33 20-33s20 9 20 33l-2 23-10 14h-16L-18 62z" fill="#20242f" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M-22 36c0-23 9-32 22-32s22 9 22 32l4 3v5h-52v-5z" fill="currentColor" fill-opacity=".32" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-5 5h10v14H-5z" fill="currentColor" opacity=".85"/>
+<path d="M-19 46h38l-2 12-15 2-2-3-2 3-15-2z" fill="#080a10" stroke="currentColor" stroke-width="1.8"/>
+<path d="M-14 51h10m8 0h10" stroke="currentColor" stroke-width="3"/>
+<path d="M-16 63l16 5 16-5-3 8-5 5h-16l-5-5z" fill="#0d1017" stroke="currentColor" stroke-width="1.8"/>
+<path d="M-25 40h4v18h-5zm46 0h5v17h-5z" fill="#11141d" stroke="currentColor" stroke-width="2"/>
+<path d="M-29 94l12 3 5-17 12 10 12-10 5 17 12-3M-13 91l-3 21m29-21 3 21M-17 99h34v13h-34z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M-9 103h6v9h-6zm12 0h6v9H3z" fill="currentColor" opacity=".65"/>
+</g><g transform="translate(100 12) scale(0.96)" opacity="1">
+<path d="M-29 112v-22c0-13 9-18 18-21l11-5 11 5c9 3 18 8 18 21v22z" fill="#151923" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M-13 61h26l3 15-16 11-16-11z" fill="#0a0c12" stroke="currentColor" stroke-width="2"/>
+<path d="M-20 39c0-24 9-33 20-33s20 9 20 33l-2 23-10 14h-16L-18 62z" fill="#20242f" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M-22 36c0-23 9-32 22-32s22 9 22 32l4 3v5h-52v-5z" fill="currentColor" fill-opacity=".32" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-5 5h10v14H-5z" fill="currentColor" opacity=".85"/>
+<path d="M-19 46h38l-2 12-15 2-2-3-2 3-15-2z" fill="#080a10" stroke="currentColor" stroke-width="1.8"/>
+<path d="M-14 51h10m8 0h10" stroke="currentColor" stroke-width="3"/>
+<path d="M-16 63l16 5 16-5-3 8-5 5h-16l-5-5z" fill="#0d1017" stroke="currentColor" stroke-width="1.8"/>
+<path d="M-25 40h4v18h-5zm46 0h5v17h-5z" fill="#11141d" stroke="currentColor" stroke-width="2"/>
+<path d="M-29 94l12 3 5-17 12 10 12-10 5 17 12-3M-13 91l-3 21m29-21 3 21M-17 99h34v13h-34z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M-9 103h6v9h-6zm12 0h6v9H3z" fill="currentColor" opacity=".65"/>
+</g>
+<path d="M12 121h176" stroke="currentColor" opacity=".4"/>
+</svg>
+        <span class="kv-label" lang="en"><b>3v3</b> <span class="kv-dot">·</span> <span class="kv-name">Trio</span></span>
+        <span class="kv-action"><span class="kv-action-default">Izvēlēties</span><span class="kv-action-selected">✓ Izvēlēts</span></span>
+        <span class="kv-flash" aria-hidden="true"></span>
+      </button>
+        <span class="kv-vs" aria-hidden="true">VS</span>
+      </div>
+      <p class="msg" id="kv-msg" role="status" aria-live="polite"></p>
+      <div class="kv-results" id="kv-results" hidden>
+        <div class="kv-results-head"><span>SCOREBOARD</span><span id="kv-total"></span></div>
+        <div class="kv-score">
+          <div class="kv-score-side kv-2v2"><span>2v2 · Duo</span><b id="kv-pct-2v2">0%</b><small id="kv-count-2v2">Balsis: 0</small></div>
+          <div class="kv-score-mid" aria-hidden="true"><svg viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 5h18l3 3v20l-3 3H7l-3-3V8z"/><path d="M10 2h12M8 11h16M10 16h12M10 20h8M9 26h14"/><circle cx="22" cy="5" r="1.5" fill="currentColor"/></svg></div>
+          <div class="kv-score-side kv-3v3 kv-right"><span>3v3 · Trio</span><b id="kv-pct-3v3">0%</b><small id="kv-count-3v3">Balsis: 0</small></div>
+        </div>
+        <div class="kv-tug" aria-hidden="true"><i id="kv-tug-2v2"></i><i id="kv-tug-3v3"></i></div>
+        <div class="kv-row kv-2v2"><span aria-hidden="true">2v2</span><div class="kv-bar" role="meter" aria-label="2v2 · Duo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="kv-meter-2v2"><i id="kv-bar-2v2"></i></div><span id="kv-row-2v2">0%</span></div>
+        <div class="kv-row kv-3v3"><span aria-hidden="true">3v3</span><div class="kv-bar" role="meter" aria-label="3v3 · Trio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="kv-meter-3v3"><i id="kv-bar-3v3"></i></div><span id="kv-row-3v3">0%</span></div>
+        <p class="kv-change">Ja gribi mainīt izvēli, nospied uz otras komandas.</p>
+      </div>
+      <p class="kv-note" id="kv-note">Balsošana ir anonīma, bez reģistrācijas. Viena balss no vienas pārlūkprogrammas.</p>
+    </section>
+
     <section class="card tac" id="pieteikties" aria-labelledby="reg-h">
       <h2 id="reg-h" class="hud-h" data-idx="01">Pieteikt komandu</h2>
       <p class="lead">Piesakies kā komanda vai solo. Komandā ir 2 spēlētāji.</p>
@@ -1443,6 +1641,163 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) { refreshSolo(); }
   });
+})();
+</script>
+<script>
+"use strict";
+(function () {
+  const section = document.getElementById("formata-balsojums");
+  if (!section) return;
+  const q = s => section.querySelector(s);
+  const src = Array.from(document.scripts).map(s => s.textContent).find(s => s.includes("const CONFIG = {")) || "";
+  const cfg = name => { const m = src.match(new RegExp(name + ':\\s*"([^"]+)"')); return m ? m[1] : ""; };
+  const url = cfg("SUPABASE_URL"), key = cfg("SUPABASE_KEY");
+  const storageKey = "kos_match_format_voter_v1";
+  const validId = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+  const buttons = Array.from(section.querySelectorAll("[data-format]"));
+  const results = q("#kv-results"), msg = q("#kv-msg"), note = q("#kv-note");
+  let voter = null, choice = null, busy = false, seq = 0;
+
+  function readId() {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved && validId.test(saved)) voter = saved;
+    } catch (e) { /* Use the in-memory id for this visit. */ }
+    return voter;
+  }
+  function ensureId() {
+    if (readId()) return voter;
+    let id;
+    if (window.crypto && typeof window.crypto.randomUUID === "function") id = window.crypto.randomUUID();
+    else {
+      const b = new Uint8Array(16);
+      window.crypto.getRandomValues(b);
+      b[6] = (b[6] & 15) | 64;
+      b[8] = (b[8] & 63) | 128;
+      const h = Array.from(b, x => x.toString(16).padStart(2, "0")).join("");
+      id = h.slice(0,8) + "-" + h.slice(8,12) + "-" + h.slice(12,16) + "-" + h.slice(16,20) + "-" + h.slice(20);
+    }
+    voter = id;
+    try { localStorage.setItem(storageKey, id); } catch (e) { /* Storage may be unavailable. */ }
+    return id;
+  }
+  async function call(fn, args) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 12000);
+    try {
+      const r = await fetch(url + "/rest/v1/rpc/" + fn, {
+        method: "POST",
+        headers: { apikey: key, "Content-Type": "application/json" },
+        body: JSON.stringify(args || {}),
+        signal: ctrl.signal
+      });
+      if (!r.ok) throw new Error("rpc");
+      return await r.json();
+    } finally { clearTimeout(timer); }
+  }
+  function show(text, kind) {
+    msg.textContent = text || "";
+    msg.className = "msg" + (kind ? " " + kind : "");
+  }
+  function render(nextChoice, data) {
+    const values = ["2v2", "3v3"].map(k => Number(data && data[k]));
+    if (values.some(v => !Number.isFinite(v) || v < 0)) throw new Error("bad results");
+    choice = nextChoice === "2v2" || nextChoice === "3v3" ? nextChoice : null;
+    const total = values[0] + values[1];
+    const first = total ? Math.round(values[0] / total * 100) : 0;
+    const percentages = [first, total ? 100 - first : 0];
+    buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.format === choice)));
+    q("#kv-total").textContent = "Kopā balsis: " + total;
+    ["2v2","3v3"].forEach((k, i) => {
+      const p = percentages[i];
+      q("#kv-pct-" + k).textContent = p + "%";
+      q("#kv-count-" + k).textContent = "Balsis: " + values[i];
+      q("#kv-row-" + k).textContent = p + "%";
+      q("#kv-bar-" + k).style.width = p + "%";
+      q("#kv-tug-" + k).style.width = p + "%";
+      const meter = q("#kv-meter-" + k);
+      meter.setAttribute("aria-valuenow", String(p));
+      meter.setAttribute("aria-valuetext", values[i] + " no " + total + " (" + p + "%)");
+    });
+    results.hidden = !choice;
+    note.hidden = !!choice;
+  }
+  async function refresh() {
+    if (busy) return;
+    const id = readId();
+    if (!id) return;
+    const request = ++seq;
+    try {
+      const data = await call("kos_my_format_vote", { voter_id: id });
+      if (request !== seq || busy || id !== voter) return;
+      render(data.choice, data.results);
+    } catch (e) {
+      if (request === seq && choice) show("Neizdevās atjaunināt rezultātus. Mēģināsim vēlreiz.", "bad");
+    }
+  }
+  async function submit(next) {
+    if (busy) return;
+    busy = true;
+    ++seq;
+    buttons.forEach(b => b.setAttribute("aria-disabled", "true"));
+    show("Saglabā tavu balsi…", "");
+    try {
+      const work = async () => {
+        const id = ensureId();
+        return await call("kos_vote_format", { voter_id: id, choice: next });
+      };
+      const data = navigator.locks && navigator.locks.request
+        ? await navigator.locks.request(storageKey, work)
+        : await work();
+      if (!data || !data.ok) {
+        const code = data && data.code;
+        const text = code === "rate_limited" ? "Pašlaik pienāk daudz balsu. Pēc brīža mēģini vēlreiz."
+          : code === "full" ? "Balsojumu limits ir sasniegts."
+          : "Neizdevās saglabāt balsi. Mēģini vēlreiz.";
+        show(text, "bad");
+        return;
+      }
+      const changed = choice && choice !== data.choice;
+      const wasHidden = results.hidden;
+      render(data.choice, data.results);
+      show((changed ? "Tava izvēle ir mainīta uz " : "Tava balss ir ieskaitīta: ") + data.choice + ".", "ok");
+      const selected = buttons.find(b => b.dataset.format === data.choice);
+      buttons.forEach(b => b.classList.remove("kv-won"));
+      results.classList.remove("kv-enter");
+      void section.offsetWidth;
+      if (selected) selected.classList.add("kv-won");
+      if (wasHidden) {
+        // Start the result bars from zero for the first reveal.
+        const bars = Array.from(results.querySelectorAll(".kv-bar i, .kv-tug i"));
+        const widths = bars.map(b => b.style.width);
+        bars.forEach(b => { b.style.transition = "none"; b.style.width = "0%"; });
+        void results.offsetWidth;
+        bars.forEach((b, i) => { b.style.transition = ""; b.style.width = widths[i]; });
+        results.classList.add("kv-enter");
+      }
+    } catch (e) {
+      show("Neizdevās apstiprināt balsojumu. Pārbaudi interneta savienojumu un mēģini vēlreiz.", "bad");
+    } finally {
+      busy = false;
+      buttons.forEach(b => b.removeAttribute("aria-disabled"));
+    }
+  }
+  buttons.forEach(b => {
+    b.addEventListener("click", () => {
+      if (b.dataset.format === choice && !busy) {
+        refresh();
+        return;
+      }
+      submit(b.dataset.format);
+    });
+    b.addEventListener("animationend", e => { if (e.target === b) b.classList.remove("kv-won"); });
+  });
+  setInterval(() => { if (!document.hidden && choice) refresh(); }, 15000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+  window.addEventListener("storage", e => {
+    if (e.key === storageKey || e.key === null) refresh();
+  });
+  refresh();
 })();
 </script>
 </body>
