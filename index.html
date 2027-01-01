@@ -1078,6 +1078,22 @@ details.rules.tac > summary::before { content: "04 \00B7"; }
   .kos-eye { width: 16px; height: 16px; margin: -8px 0 0 -8px; }
 }
 
+/* ===== Sezonas punkti ===== */
+#sezonas-punkti.card.tac { padding: 1rem 1.1rem; scroll-margin-top: .75rem; background: linear-gradient(160deg, rgba(29,25,29,.95), rgba(12,15,24,.95) 55%, rgba(20,20,25,.95)); }
+#sezonas-punkti.card.tac h2 { margin: 0 0 .5rem; font: 600 .85rem/1.3 var(--display); letter-spacing: .12em; text-transform: uppercase; color: #e8b95a; }
+#sezonas-punkti .sp-lead { margin: 0 0 .8rem; font-family: var(--display); font-size: 1.2rem; line-height: 1.25; font-weight: 500; color: #f1f3fa; text-wrap: pretty; }
+#sezonas-punkti .sp-list { list-style: none; margin: 0 0 .8rem; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
+#sezonas-punkti .sp-list li { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .15rem .4rem; min-width: 0; padding: .45rem .65rem; background: rgba(6,8,12,.7); border: 1px solid #3a4258; color: #eef1ff; font-size: .86rem; line-height: 1.35; }
+#sezonas-punkti .sp-list b { font-family: var(--display); font-size: 1.05rem; font-weight: 600; color: #e8b95a; white-space: nowrap; }
+#sezonas-punkti .sp-list .sp-places { grid-column: 1 / -1; justify-content: space-around; border-left: 3px solid #b8862f; }
+#sezonas-punkti .sp-places > span { white-space: nowrap; }
+#sezonas-punkti .sp-sep { color: #8d95ad; }
+#sezonas-punkti .sp-note { margin: 0; color: #b8bfd0; font-size: .8rem; line-height: 1.5; overflow-wrap: anywhere; }
+@media (max-width: 440px) {
+  #sezonas-punkti .sp-list { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
+  #sezonas-punkti .sp-list li { padding: .35rem .65rem; }
+}
+
 </style>
 </head>
 <body>
@@ -1242,6 +1258,17 @@ details.rules.tac > summary::before { content: "04 \00B7"; }
         <p class="kv-change">Ja gribi mainīt izvēli, nospied uz otras komandas.</p>
       </div>
       <p class="kv-note" id="kv-note">Balsošana ir anonīma, bez reģistrācijas. Viena balss no vienas pārlūkprogrammas.</p>
+    </section>
+
+    <section class="card tac" id="sezonas-punkti" aria-labelledby="sp-h">
+      <h2 id="sp-h">Sezonas punkti</h2>
+      <p class="sp-lead">Katrs turnīrs dod sezonas punktus — gada beigās noskaidrosim labāko 2v2 SND spēlētāju.</p>
+      <ul class="sp-list">
+        <li><span>Piedalīšanās:</span> <b>+10</b></li>
+        <li><span>Katra uzvarēta spēle:</span> <b>+15</b></li>
+        <li class="sp-places"><span>1. vieta <b>+50</b></span> <span class="sp-sep" aria-hidden="true">·</span> <span>2. vieta <b>+30</b></span> <span class="sp-sep" aria-hidden="true">·</span> <span>3.–4. vieta <b>+15</b></span></li>
+      </ul>
+      <p class="sp-note">Punkti tiek katram spēlētājam — abi komandas biedri saņem vienādi, arī solo spēlētāji ar nejauši iedalītu pārinieku. Ja komanda neierodas, tā saņem 0 punktus. Vienādu punktu gadījumā izšķir tituli, tad uzvarētās spēles, tad raundu starpība.</p>
     </section>
 
     <details class="rules tac" id="noteikumi">
