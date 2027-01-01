@@ -1302,6 +1302,121 @@ details.rules.tac > summary::before { content: "04 \00B7"; }
 </div>
 
 <script>
+/* =====================================================================
+ * TEST MODE — future preview-only features
+ * Turn on:  https://cod.flowathletiq.com/?test=vilxv  (or enter "vilxv" in a signup field)
+ * Turn off: https://cod.flowathletiq.com/?test=off    (or tap the TEST pill)
+ * Stored in localStorage "kos_test_mode" = "1". This is a preview switch, not admin security.
+ * HTML: <div data-test-only>...</div> is hidden unless the user is in test mode.
+ * CSS:  body.kos-test .my-feature { ... }
+ * JS:   if (window.KOSTest && KOSTest.active()) { ... }
+ *       window.addEventListener("kos-test-change", function (e) { ... e.detail.active ... });
+ * When approved for everyone, remove the data-test-only attribute / gating conditions.
+ * A signup containing "vilxv" (case-insensitive) only plays the welcome with a TEST badge:
+ * it is never saved and never added to any list. Other signups behave normally.
+ * ===================================================================== */
+(function () {
+  "use strict";
+  var KEY = "kos_test_mode", on = false, pill = null;
+  function contains(values) {
+    return values.some(function (v) { return String(v || "").toLowerCase().indexOf("vilxv") !== -1; });
+  }
+  try { on = localStorage.getItem(KEY) === "1"; } catch (e) {}
+  function store() {
+    try { if (on) localStorage.setItem(KEY, "1"); else localStorage.removeItem(KEY); } catch (e) {}
+  }
+  function clearParam() {
+    try {
+      var u = new URL(location.href);
+      if (!u.searchParams.has("test")) return;
+      u.searchParams.delete("test");
+      history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
+  var initial = null;
+  try { initial = new URLSearchParams(location.search).get("test"); } catch (e) {}
+  if (initial !== null) {
+    var cmd = initial.trim().toLowerCase();
+    if (cmd === "vilxv") { on = true; store(); }
+    else if (cmd === "off") { on = false; store(); }
+    clearParam();
+  }
+  var css = document.createElement("style");
+  css.textContent =
+    '#kos-test-pill{position:fixed;left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:70;' +
+    'max-width:calc(100vw - 20px);padding:4px 10px;border:1px solid rgba(255,210,100,.55);border-radius:999px;' +
+    'background:rgba(12,12,16,.86);color:#ffe29a;font:600 11px/1.4 system-ui,sans-serif;cursor:pointer;opacity:.9}' +
+    '#kos-test-pill[hidden]{display:none!important}' +
+    '#kos-test-pill:focus-visible{outline:2px solid #ffe29a;outline-offset:2px}' +
+    '.kos-test-badge{position:absolute;top:8px;left:8px;z-index:6;padding:4px 9px;border:1px solid #ffe29a;' +
+    'border-radius:3px;background:rgba(10,10,12,.88);color:#ffe29a;font:700 12px/1.2 ui-monospace,monospace;letter-spacing:.12em;pointer-events:none}' +
+    '.kos-test-badge[hidden]{display:none!important}';
+  var gatedStyle = document.createElement("style");
+  gatedStyle.id = "kos-test-gate";
+  document.head.appendChild(css);
+  document.head.appendChild(gatedStyle);
+
+  function render() {
+    gatedStyle.textContent = on ? "" : "[data-test-only]{display:none!important}";
+    if (!document.body) return;
+    document.body.classList.toggle("kos-test", on);
+    if (on && !pill) {
+      pill = document.createElement("button");
+      pill.type = "button";
+      pill.id = "kos-test-pill";
+      pill.textContent = "TEST režīms · izslēgt";
+      pill.addEventListener("click", function () { set(false); });
+      document.body.appendChild(pill);
+    }
+    if (pill) pill.hidden = !on;
+  }
+  function notify() {
+    render();
+    window.dispatchEvent(new CustomEvent("kos-test-change", { detail: { active: on } }));
+  }
+  function set(value) {
+    value = !!value;
+    var changed = on !== value;
+    on = value;
+    store();
+    if (!on) clearParam();
+    if (changed) notify(); else render();
+  }
+  var api = window.KOSTest = {
+    active: function () { return on; },
+    contains: contains,
+    enable: function () { set(true); },
+    welcome: false
+  };
+
+  function init() {
+    render();
+    var form = document.getElementById("reg-form");
+    if (form) {
+      var check = function () {
+        var active = ["team", "p1", "p2", "contact"].filter(function (k) {
+          var el = form.elements[k];
+          if (!el) return false;
+          var label = el.closest("label.f");
+          return !(label && label.hidden);
+        }).map(function (k) { return form.elements[k].value; });
+        if (contains(active)) api.enable();
+      };
+      form.addEventListener("input", check);
+      form.addEventListener("change", check);
+    }
+  }
+  if (document.body) init(); else document.addEventListener("DOMContentLoaded", init);
+  window.addEventListener("storage", function (e) {
+    if (e.key === KEY || e.key === null) {
+      var next = false;
+      try { next = localStorage.getItem(KEY) === "1"; } catch (err) {}
+      if (next !== on) { on = next; notify(); }
+    }
+  });
+})();
+</script>
+<script>
 "use strict";
 /* =====================================================================
  * KONFIGURĀCIJA — vienīgā vieta, kur mainīt turnīra pamatdatus
@@ -1345,6 +1460,11 @@ const TournamentStore = {
     return rows.map(t => ({ team: t.team_name, p1: t.player1, p2: t.player2, createdAt: t.created_at }));
   },
   async register(entry) {
+    if (KOSTest.contains([entry.team, entry.p1, entry.p2, entry.contact])) {
+      KOSTest.enable();
+      await new Promise(resolve => setTimeout(resolve, 0)); // let the cleared message reset, so repeated tests replay the welcome
+      return { ok: true, team: entry.team, test: true };
+    }
     return rpc("kos_register_team", { team_name: entry.team, player1: entry.p1, player2: entry.p2, contact_discord: entry.contact, agreed: entry.agree === true });
   }
 };
@@ -1493,6 +1613,7 @@ form.addEventListener("submit", async (ev) => {
   $("#reg-btn").disabled = false;
   if (res.ok) {
     form.reset();
+    KOSTest.welcome = res.test === true;
     showMsg("Komanda “" + v.team + "” ir pieteikta! Tiekamies turnīrā.", "ok");
   } else {
     showMsg(ERRORS[res.code] || ERRORS.error, "bad");
@@ -1938,10 +2059,19 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
     }
     lock(true);
     let res;
-    try { res = await call("kos_register_solo", { player: v.p1, contact_discord: v.contact, agreed: v.agree === true }); }
+    try {
+      if (window.KOSTest && KOSTest.contains([v.p1, v.contact, f.team.value, f.p2.value])) {
+        KOSTest.enable();
+        await new Promise(resolve => setTimeout(resolve, 0)); // let the cleared message reset, so repeated tests replay the welcome
+        res = { ok: true, test: true };
+      } else {
+        res = await call("kos_register_solo", { player: v.p1, contact_discord: v.contact, agreed: v.agree === true });
+      }
+    }
     catch (x) { res = { ok: false, code: x.code === "network" ? "network" : "error" }; }
     if (res && res.ok) {
       form.reset();
+      if (window.KOSTest) KOSTest.welcome = res.test === true;
       show("Tu esi pieteicies solo! Pārinieks tev tiks iedalīts nejauši. Tiekamies turnīrā.", "ok");
     } else {
       const errors = {
@@ -2229,6 +2359,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
 <div class="kos-welcome is-solo" id="kos-welcome" hidden>
   <div class="kos-welcome-card" role="status" aria-live="polite">
     <button class="kos-welcome-x" type="button" aria-label="Aizvērt">×</button>
+    <span class="kos-test-badge" id="kos-test-badge" hidden>TEST</span>
     <div class="kos-wolf-scene" aria-hidden="true">
       <div class="kos-wolf-stage">
         <picture class="kos-wolf-pic kos-wolf-solo">
@@ -2352,6 +2483,9 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
     var solo = t.indexOf("pieteicies solo") !== -1;
     welcome.classList.toggle("is-solo", solo);
     welcome.classList.toggle("is-duo", !solo);
+    var testBadge = document.getElementById("kos-test-badge");
+    if (testBadge) testBadge.hidden = !(window.KOSTest && window.KOSTest.welcome);
+    if (window.KOSTest) window.KOSTest.welcome = false;
     if (info) info.textContent = t;
     if (formMsg) formMsg.classList.add("kos-msg-quiet");
     welcome.hidden = false;
@@ -2376,6 +2510,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
     new MutationObserver(function () {
       var text = (el.textContent || "").trim();
       var ok = el.classList.contains("ok");
+      if (el === formMsg && window.KOSTest && KOSTest.welcome && ok && text) last = ""; // replay repeated test welcomes
       if (!ok || !text || text === last) return;
       last = text;
       if (test(text)) fn(text);
