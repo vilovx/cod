@@ -772,83 +772,173 @@ details.rules.tac > summary::before { content: "04 \00B7"; }
 }
 
 
-/* KINGS OF SND signup welcome: wolf running through battlefield fog */
+/* KINGS OF SND signup welcome: photoreal grey wolf with red eyes emerging from mist in a forest (solo = one wolf, team = two wolves) */
 .kos-welcome { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 18px; pointer-events: none; }
 .kos-welcome[hidden] { display: none !important; }
 .kos-welcome-card {
-  pointer-events: auto; position: relative; width: min(560px, 100%);
-  height: 248px; overflow: hidden; text-align: left;
+  pointer-events: auto; position: relative; width: min(760px, 100%);
+  aspect-ratio: 16 / 9; height: auto; overflow: hidden; text-align: left;
   color: #d7ddd6; border-radius: 4px;
-  background: linear-gradient(180deg, #1a2421 0%, #101614 55%, #0b100f 100%);
+  background: #04070a;
   border: 1px solid rgba(168, 184, 174, .28);
-  box-shadow: 0 18px 48px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.03);
+  box-shadow: 0 18px 48px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.03);
   opacity: 0; transform: translateY(8px);
   transition: opacity .35s ease, transform .35s ease;
 }
 .kos-welcome.is-on .kos-welcome-card { opacity: 1; transform: none; }
 .kos-welcome.is-out .kos-welcome-card { opacity: 0; transform: translateY(6px); }
-.kos-fog { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.kos-fog span {
-  position: absolute; border-radius: 50%;
-  filter: blur(16px);
-  background: radial-gradient(circle, rgba(176, 190, 180, .34), rgba(120, 138, 128, .08) 62%, transparent 72%);
+.kos-wolf-scene { position: absolute; inset: 0; overflow: hidden; pointer-events: none; background: #04070a; }
+.kos-wolf-stage {
+  position: absolute; inset: 0;
+  transform: scale(1); transform-origin: 44% 58%;
   will-change: transform;
 }
-.kos-fog .f1 { width: 280px; height: 120px; left: -40px; top: 78px; animation: kos-fog-a 7s ease-in-out infinite alternate; }
-.kos-fog .f2 { width: 320px; height: 140px; right: -60px; top: 40px; background: radial-gradient(circle, rgba(150, 166, 158, .28), transparent 70%); animation: kos-fog-b 8s ease-in-out infinite alternate; }
-.kos-fog .f3 { width: 240px; height: 110px; left: 28%; bottom: -20px; background: radial-gradient(circle, rgba(196, 206, 196, .22), transparent 70%); animation: kos-fog-a 6.2s ease-in-out infinite alternate-reverse; }
-.kos-fog .f4 { width: 180px; height: 80px; left: 8%; top: 18px; background: radial-gradient(circle, rgba(214, 132, 62, .16), transparent 70%); animation: kos-fog-b 9s ease-in-out infinite alternate; }
-@keyframes kos-fog-a { from { transform: translate3d(-18px, 4px, 0); } to { transform: translate3d(36px, -8px, 0); } }
-@keyframes kos-fog-b { from { transform: translate3d(22px, -6px, 0); } to { transform: translate3d(-30px, 8px, 0); } }
-.kos-ground {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 46px; pointer-events: none;
-  background: linear-gradient(180deg, transparent, rgba(6, 10, 9, .72));
+.kos-welcome.is-on .kos-wolf-stage { animation: kos-push 4.6s cubic-bezier(.2, .6, .3, 1) both; }
+@keyframes kos-push { from { transform: scale(1); } to { transform: scale(1.07); } }
+.kos-wolf-pic { position: absolute; inset: 0; display: none; }
+.kos-welcome.is-solo .kos-wolf-solo, .kos-welcome.is-duo .kos-wolf-duo { display: block; }
+.kos-wolf-pic img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block;
+  filter: brightness(.55) saturate(.85);
 }
-.kos-wolf-run {
-  position: absolute; left: 0; top: 46px; width: 210px; height: 112px;
-  pointer-events: none; z-index: 2;
-  transform: translate3d(-230px, 0, 0);
-  will-change: transform;
+.kos-welcome.is-on .kos-wolf-pic img { animation: kos-wolf-reveal 2.6s ease-out both; }
+@keyframes kos-wolf-reveal {
+  0% { filter: brightness(.3) saturate(.6); }
+  100% { filter: brightness(1) saturate(1); }
 }
-.kos-welcome.is-on .kos-wolf-run { animation: kos-wolf-cross 1.85s cubic-bezier(.35, .05, .25, 1) both; }
-@keyframes kos-wolf-cross {
-  0% { transform: translate3d(-230px, 6px, 0); }
-  100% { transform: translate3d(580px, 0, 0); }
+.kos-mist { position: absolute; inset: 0; pointer-events: none; }
+.kos-mist span { position: absolute; display: block; will-change: transform, opacity; }
+.kos-mist .m0 {
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, rgba(9, 14, 20, .82), rgba(4, 7, 10, .96) 80%);
+  opacity: 1;
 }
-.kos-wolf-run svg { width: 100%; height: 100%; display: block; overflow: visible; }
-.kos-wolf-bob { animation: kos-wolf-bob .42s ease-in-out infinite; transform-origin: 50% 70%; }
-@keyframes kos-wolf-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-.kos-leg { transform-box: view-box; }
-.kos-leg-hn { transform-origin: 105px 90px; animation: kos-leg-hind .42s ease-in-out infinite; }
-.kos-leg-hf { transform-origin: 116px 90px; animation: kos-leg-hind .42s ease-in-out infinite reverse; }
-.kos-leg-fn { transform-origin: 182px 88px; animation: kos-leg-front .42s ease-in-out infinite; }
-.kos-leg-ff { transform-origin: 202px 86px; animation: kos-leg-front .42s ease-in-out infinite reverse; }
-@keyframes kos-leg-hind {
-  0%, 100% { transform: rotate(-10deg); }
-  50% { transform: rotate(12deg); }
+.kos-welcome.is-on .kos-mist .m0 { animation: kos-mist-clear 2.4s ease-out both; }
+.kos-mist .m1, .kos-mist .m2, .kos-mist .m3 {
+  top: -20%; bottom: -20%; left: -30%; right: -30%;
+  filter: blur(14px);
 }
-@keyframes kos-leg-front {
-  0%, 100% { transform: rotate(11deg); }
-  50% { transform: rotate(-12deg); }
+.kos-mist .m1 {
+  background:
+    radial-gradient(ellipse 34% 30% at 18% 62%, rgba(196, 210, 220, .62), transparent 70%),
+    radial-gradient(ellipse 30% 26% at 62% 48%, rgba(176, 194, 206, .55), transparent 70%),
+    radial-gradient(ellipse 36% 28% at 92% 70%, rgba(190, 204, 214, .58), transparent 70%);
 }
-.kos-wake {
-  position: absolute; left: 0; top: 78px; width: 150px; height: 70px; pointer-events: none; z-index: 1;
-  transform: translate3d(-280px, 0, 0);
-  background: radial-gradient(ellipse at 70% 50%, rgba(210, 220, 212, .28), rgba(160, 176, 166, .08) 55%, transparent 72%);
-  filter: blur(8px);
-  opacity: 0;
+.kos-mist .m2 {
+  background:
+    radial-gradient(ellipse 40% 22% at 40% 78%, rgba(210, 220, 228, .6), transparent 72%),
+    radial-gradient(ellipse 32% 24% at 80% 30%, rgba(170, 188, 202, .5), transparent 70%),
+    radial-gradient(ellipse 26% 30% at 6% 36%, rgba(184, 200, 212, .5), transparent 70%);
+  filter: blur(22px);
 }
-.kos-welcome.is-on .kos-wake { animation: kos-wake 1.85s cubic-bezier(.35, .05, .25, 1) both; }
-@keyframes kos-wake {
-  0% { transform: translate3d(-280px, 0, 0) scaleX(.6); opacity: 0; }
-  18% { opacity: .85; }
-  100% { transform: translate3d(500px, 4px, 0) scaleX(1.4); opacity: 0; }
+.kos-mist .m3 {
+  background:
+    radial-gradient(ellipse 60% 26% at 50% 86%, rgba(214, 224, 230, .66), transparent 74%),
+    radial-gradient(ellipse 46% 20% at 30% 22%, rgba(180, 196, 208, .42), transparent 72%);
+  filter: blur(10px);
+}
+.kos-welcome.is-on .kos-mist .m1 { animation: kos-mist-1 3.2s ease-in-out both; }
+.kos-welcome.is-on .kos-mist .m2 { animation: kos-mist-2 3.6s ease-in-out .1s both; }
+.kos-welcome.is-on .kos-mist .m3 { animation: kos-mist-3 3.4s ease-in-out .2s both; }
+@keyframes kos-mist-clear { 0% { opacity: 1; } 60% { opacity: .35; } 100% { opacity: 0; } }
+@keyframes kos-mist-1 {
+  0% { opacity: .95; transform: translate3d(0, 0, 0) scale(1.05); }
+  45% { opacity: .7; }
+  100% { opacity: .1; transform: translate3d(9%, -3%, 0) scale(1.18); }
+}
+@keyframes kos-mist-2 {
+  0% { opacity: .9; transform: translate3d(0, 0, 0) scale(1.08); }
+  50% { opacity: .62; }
+  100% { opacity: .08; transform: translate3d(-8%, 2%, 0) scale(1.2); }
+}
+@keyframes kos-mist-3 {
+  0% { opacity: .9; transform: translate3d(0, 0, 0); }
+  55% { opacity: .55; }
+  100% { opacity: .14; transform: translate3d(5%, -4%, 0) scale(1.1); }
+}
+.kos-mist-after { position: absolute; inset: 0; pointer-events: none; }
+.kos-mist-after span {
+  position: absolute; left: -20%; right: -20%; height: 34%; bottom: 4%;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(196, 210, 220, .22), transparent 72%);
+  filter: blur(12px);
+  animation: kos-mist-drift 11s ease-in-out infinite alternate;
+}
+@keyframes kos-mist-drift { from { transform: translate3d(-4%, 0, 0); } to { transform: translate3d(4%, -2%, 0); } }
+.kos-eye {
+  position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px;
+  border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, rgba(255, 214, 204, .95) 0 7%, rgba(255, 48, 32, .85) 16%, rgba(255, 24, 14, .38) 38%, rgba(255, 10, 0, 0) 70%);
+  mix-blend-mode: screen;
+  will-change: opacity, transform;
+}
+.kos-eye-solo { left: 50.15%; top: 44.47%; }
+.kos-eye-duo-a { left: 40.52%; top: 48.26%; }
+.kos-eye-duo-b { left: 76.13%; top: 47.92%; }
+.kos-welcome.is-solo.is-on .kos-eye-solo { animation: kos-ignite 1s ease-out 1.15s both, kos-eye-pulse 2.4s ease-in-out 2.15s 1, kos-eye-out .45s ease 1.95s forwards; }
+.kos-welcome.is-duo.is-on .kos-eye-duo-a { animation: kos-ignite 1s ease-out 1.15s both, kos-eye-pulse 2.4s ease-in-out 2.15s 1, kos-eye-out .45s ease 1.95s forwards; }
+.kos-welcome.is-duo.is-on .kos-eye-duo-b { animation: kos-ignite 1s ease-out 1.25s both, kos-eye-pulse 2.4s ease-in-out 2.25s 1, kos-eye-out .45s ease 2.0s forwards; }
+@keyframes kos-ignite {
+  0% { opacity: 0; transform: scale(.4); }
+  55% { opacity: 1; transform: scale(1.35); }
+  100% { opacity: .82; transform: scale(1); }
+}
+@keyframes kos-eye-pulse {
+  0%, 100% { opacity: .62; transform: scale(.92); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+@keyframes kos-eye-out { from { opacity: .8; } to { opacity: 0; } }
+.kos-welcome.is-solo.is-on .kos-eye-look-solo-a, .kos-welcome.is-solo.is-on .kos-eye-look-solo-b,
+.kos-welcome.is-duo.is-on .kos-eye-look-duo-a, .kos-welcome.is-duo.is-on .kos-eye-look-duo-b,
+.kos-welcome.is-duo.is-on .kos-eye-look-duo-c, .kos-welcome.is-duo.is-on .kos-eye-look-duo-d {
+  animation: kos-look-flare 1.1s ease-out 2.3s both, kos-look-pulse 2.2s ease-in-out 3.4s infinite;
+}
+@keyframes kos-look-flare {
+  0% { opacity: 0; transform: scale(.5); }
+  45% { opacity: 1; transform: scale(1.7); }
+  100% { opacity: .9; transform: scale(1.1); }
+}
+@keyframes kos-look-pulse {
+  0%, 100% { opacity: .72; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.22); }
+}
+
+/* Head turn: as the HUD text appears, a denser fog wisp drifts across the heads and under it the side-profile photo crossfades to the "looking at camera" photo */
+.kos-wolf-pic.kos-look { opacity: 0; }
+.kos-welcome.is-on .kos-wolf-pic.kos-look { animation: kos-look-in .65s ease-in-out 1.95s both; }
+@keyframes kos-look-in { from { opacity: 0; } to { opacity: 1; } }
+.kos-wisp {
+  position: absolute; top: 8%; height: 70%; left: -55%; width: 62%;
+  pointer-events: none; opacity: 0;
+  background:
+    radial-gradient(ellipse 50% 46% at 50% 52%, rgba(214, 224, 232, .92), rgba(186, 202, 214, .6) 48%, transparent 74%),
+    radial-gradient(ellipse 34% 60% at 30% 40%, rgba(200, 214, 224, .7), transparent 72%),
+    radial-gradient(ellipse 30% 55% at 72% 62%, rgba(206, 218, 226, .7), transparent 72%);
+  filter: blur(14px);
+  will-change: transform, opacity;
+}
+.kos-welcome.is-on .kos-wisp { animation: kos-wisp 1.25s ease-in-out 1.7s both; }
+@keyframes kos-wisp {
+  0% { opacity: 0; transform: translate3d(0, 0, 0); }
+  30% { opacity: 1; }
+  68% { opacity: .92; }
+  100% { opacity: 0; transform: translate3d(215%, -3%, 0); }
+}
+.kos-eye-look { opacity: 0; }
+.kos-eye-look-solo-a { left: 44.87%; top: 44.51%; }
+.kos-eye-look-solo-b { left: 48.63%; top: 44.60%; }
+.kos-eye-look-duo-a { left: 35.95%; top: 48.22%; }
+.kos-eye-look-duo-b { left: 39.26%; top: 48.33%; }
+.kos-eye-look-duo-c { left: 72.20%; top: 48.40%; }
+.kos-eye-look-duo-d { left: 75.57%; top: 48.47%; }
+.kos-shade {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 58%; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(3, 6, 9, .55) 60%, rgba(3, 6, 9, .82));
 }
 .kos-hud {
   position: absolute; left: 18px; right: 18px; bottom: 16px; z-index: 3;
   padding: 10px 14px 11px 16px;
   opacity: 0;
-  background: linear-gradient(90deg, rgba(8, 12, 11, .78), rgba(8, 12, 11, .42));
+  background: linear-gradient(90deg, rgba(6, 9, 12, .8), rgba(6, 9, 12, .42));
   border-left: 2px solid #d07832;
 }
 .kos-hud::before, .kos-hud::after {
@@ -857,7 +947,7 @@ details.rules.tac > summary::before { content: "04 \00B7"; }
 }
 .kos-hud::before { left: -1px; top: -1px; border-width: 1.5px 0 0 1.5px; }
 .kos-hud::after { right: -1px; bottom: -1px; border-width: 0 1.5px 1.5px 0; }
-.kos-welcome.is-on .kos-hud { animation: kos-hud-in .45s ease 1.35s both; }
+.kos-welcome.is-on .kos-hud { animation: kos-hud-in .5s ease 2.15s both; }
 @keyframes kos-hud-in {
   0% { opacity: 0; transform: translateY(6px); clip-path: inset(0 100% 0 0); }
   100% { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
@@ -878,7 +968,7 @@ details.rules.tac > summary::before { content: "04 \00B7"; }
   margin: .28rem 0 0; font: 400 .78rem/1.4 "IBM Plex Mono", ui-monospace, monospace;
   color: #aeb8b0;
 }
-.kos-welcome.is-on .kos-welcome-title { animation: kos-scan .55s steps(8, end) 1.45s both; }
+.kos-welcome.is-on .kos-welcome-title { animation: kos-scan .55s steps(8, end) 2.25s both; }
 @keyframes kos-scan {
   0% { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateX(-4px); }
   40% { opacity: 1; }
@@ -889,7 +979,7 @@ details.rules.tac > summary::before { content: "04 \00B7"; }
   background: linear-gradient(90deg, transparent, rgba(220, 232, 220, .55), transparent);
   opacity: 0;
 }
-.kos-welcome.is-on .kos-scanline { animation: kos-scanline 1.1s ease 1.3s both; }
+.kos-welcome.is-on .kos-scanline { animation: kos-scanline 1.1s ease 2.1s both; }
 @keyframes kos-scanline {
   0% { top: 8%; opacity: 0; }
   15% { opacity: .8; }
@@ -939,14 +1029,23 @@ details.rules.tac > summary::before { content: "04 \00B7"; }
 }
 @media (prefers-reduced-motion: reduce) {
   .kos-welcome-card, .kos-welcome.is-on .kos-welcome-card { transition: none; transform: none; opacity: 1; }
-  .kos-welcome.is-on .kos-wolf-run,
-  .kos-welcome.is-on .kos-wake,
+  .kos-welcome.is-on .kos-wolf-stage,
+  .kos-welcome.is-on .kos-wolf-pic img,
+  .kos-welcome.is-on .kos-wolf-pic.kos-look,
+  .kos-welcome.is-on .kos-mist span,
+  .kos-welcome.is-on .kos-eye,
+  .kos-welcome.is-on .kos-wisp,
+  .kos-mist-after span,
   .kos-welcome.is-on .kos-hud,
   .kos-welcome.is-on .kos-welcome-title,
-  .kos-welcome.is-on .kos-scanline,
-  .kos-fog span, .kos-wolf-bob, .kos-leg { animation: none !important; }
-  .kos-wolf-run { transform: translate3d(150px, 8px, 0); opacity: .92; }
-  .kos-wake { display: none; }
+  .kos-welcome.is-on .kos-scanline { animation: none !important; }
+  .kos-wolf-stage { transform: none; }
+  .kos-wolf-pic img { filter: none; }
+  .kos-mist, .kos-mist-after, .kos-wisp { display: none; }
+  .kos-wolf-pic.kos-look { opacity: 1; }
+  .kos-welcome.is-solo .kos-eye-look-solo-a, .kos-welcome.is-solo .kos-eye-look-solo-b,
+  .kos-welcome.is-duo .kos-eye-look-duo-a, .kos-welcome.is-duo .kos-eye-look-duo-b,
+  .kos-welcome.is-duo .kos-eye-look-duo-c, .kos-welcome.is-duo .kos-eye-look-duo-d { opacity: .9; }
   .kos-hud, .kos-welcome-title { opacity: 1; transform: none; clip-path: none; }
   .kos-scanline { display: none; }
   .kos-fresh .t, .kos-fresh::after, .kos-pulse > i, .kos-pulse i { animation: none; }
@@ -956,7 +1055,12 @@ details.rules.tac > summary::before { content: "04 \00B7"; }
 }
 @media (max-width: 420px) {
   .kos-welcome { padding: 12px; align-items: end; }
-  .kos-welcome-card { width: 100%; margin-bottom: 8px; padding: 1.15rem 1rem 1.05rem; }
+  .kos-welcome-card { width: 100%; margin-bottom: 8px; padding: 0; aspect-ratio: auto; display: flex; flex-direction: column; }
+  .kos-wolf-scene { position: relative; inset: auto; width: 100%; aspect-ratio: 16 / 9; flex: none; }
+  .kos-hud { position: relative; left: auto; right: auto; bottom: auto; margin: 0; border-left-width: 2px; background: rgba(6, 9, 12, .92); }
+  .kos-hud { left: 10px; right: 10px; bottom: 10px; padding: 8px 10px 9px 12px; }
+  .kos-welcome-info { font-size: .72rem; }
+  .kos-eye { width: 16px; height: 16px; margin: -8px 0 0 -8px; }
 }
 
 </style>
@@ -2122,34 +2226,41 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
 })();
 </script>
 
-<div class="kos-welcome" id="kos-welcome" hidden>
+<div class="kos-welcome is-solo" id="kos-welcome" hidden>
   <div class="kos-welcome-card" role="status" aria-live="polite">
     <button class="kos-welcome-x" type="button" aria-label="Aizvērt">×</button>
-
-    <div class="kos-fog" aria-hidden="true"><span class="f1"></span><span class="f2"></span><span class="f3"></span><span class="f4"></span></div>
-    <div class="kos-ground" aria-hidden="true"></div>
-    <div class="kos-wake" aria-hidden="true"></div>
-    <div class="kos-wolf-run" aria-hidden="true">
-      <svg viewBox="0 0 320 170" focusable="false">
-        <g class="kos-wolf-bob" fill="#050807">
-          <path d="M78 68 C54 58, 32 46, 8 40 C22 58, 42 76, 64 84 C74 87, 84 82, 88 74 Z"/>
-          <path d="M74 72 C88 52, 116 44, 144 47 C162 49, 174 42, 186 34 C194 28, 200 24, 206 22 L199 6 L216 20 L226 4 L230 23 C242 25, 256 30, 270 36 L294 45 C300 47, 299 52, 291 54 L272 57 C260 62, 250 68, 240 74 C228 82, 214 90, 198 94 C178 100, 154 101, 132 98 C110 95, 92 88, 80 80 C74 76, 72 75, 74 72 Z"/>
-          <g class="kos-leg kos-leg-hf" fill="#141b19">
-            <path d="M112 90 C100 102, 84 114, 64 122 C58 125, 60 131, 67 129 C86 122, 104 110, 120 98 Z"/>
-          </g>
-          <g class="kos-leg kos-leg-ff" fill="#141b19">
-            <path d="M198 86 C210 98, 222 110, 236 118 C242 121, 246 117, 242 113 C228 104, 216 94, 206 84 Z"/>
-          </g>
-          <g class="kos-leg kos-leg-hn">
-            <path d="M98 88 C90 102, 76 114, 62 126 C54 133, 46 138, 36 142 L44 148 C56 142, 66 134, 76 126 C90 114, 102 102, 112 92 Z"/>
-            <path d="M34 140 L50 144 L44 152 L28 147 Z"/>
-          </g>
-          <g class="kos-leg kos-leg-fn">
-            <path d="M186 86 C196 98, 208 110, 220 120 C228 127, 238 132, 250 134 L246 142 C232 140, 222 134, 212 126 C200 114, 190 102, 178 94 Z"/>
-            <path d="M244 132 L262 134 L260 142 L242 140 Z"/>
-          </g>
-        </g>
-      </svg>
+    <div class="kos-wolf-scene" aria-hidden="true">
+      <div class="kos-wolf-stage">
+        <picture class="kos-wolf-pic kos-wolf-solo">
+          <source type="image/webp" data-wolf-srcset="assets/welcome/wolf-solo.webp">
+          <img data-wolf-src="assets/welcome/wolf-solo.jpg" alt="" decoding="async">
+        </picture>
+        <picture class="kos-wolf-pic kos-wolf-duo">
+          <source type="image/webp" data-wolf-srcset="assets/welcome/wolf-duo.webp">
+          <img data-wolf-src="assets/welcome/wolf-duo.jpg" alt="" decoding="async">
+        </picture>
+        <picture class="kos-wolf-pic kos-wolf-solo kos-look">
+          <source type="image/webp" data-wolf-srcset="assets/welcome/wolf-solo-look.webp">
+          <img data-wolf-src="assets/welcome/wolf-solo-look.jpg" alt="" decoding="async">
+        </picture>
+        <picture class="kos-wolf-pic kos-wolf-duo kos-look">
+          <source type="image/webp" data-wolf-srcset="assets/welcome/wolf-duo-look.webp">
+          <img data-wolf-src="assets/welcome/wolf-duo-look.jpg" alt="" decoding="async">
+        </picture>
+        <i class="kos-eye kos-eye-solo"></i>
+        <i class="kos-eye kos-eye-duo-a"></i>
+        <i class="kos-eye kos-eye-duo-b"></i>
+        <i class="kos-eye kos-eye-look kos-eye-look-solo-a"></i>
+        <i class="kos-eye kos-eye-look kos-eye-look-solo-b"></i>
+        <i class="kos-eye kos-eye-look kos-eye-look-duo-a"></i>
+        <i class="kos-eye kos-eye-look kos-eye-look-duo-b"></i>
+        <i class="kos-eye kos-eye-look kos-eye-look-duo-c"></i>
+        <i class="kos-eye kos-eye-look kos-eye-look-duo-d"></i>
+        <div class="kos-wisp"></div>
+      </div>
+      <div class="kos-mist"><span class="m1"></span><span class="m2"></span><span class="m3"></span><span class="m0"></span></div>
+      <div class="kos-mist-after"><span></span></div>
+      <div class="kos-shade"></div>
     </div>
     <div class="kos-scanline" aria-hidden="true"></div>
     <div class="kos-hud">
@@ -2219,17 +2330,36 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
       if (formMsg) formMsg.classList.remove("kos-msg-quiet");
     }, reduce ? 0 : 380);
   }
+  var wolvesPreloaded = false;
+  function preloadWolves() {
+    if (wolvesPreloaded || !welcome) return;
+    wolvesPreloaded = true;
+    welcome.querySelectorAll("source[data-wolf-srcset]").forEach(function (el) { el.srcset = el.getAttribute("data-wolf-srcset"); });
+    welcome.querySelectorAll("img[data-wolf-src]").forEach(function (el) { el.src = el.getAttribute("data-wolf-src"); });
+  }
+  (function () {
+    var sec = document.getElementById("pieteikties");
+    if (!sec) return;
+    ["focusin", "pointerdown", "input", "submit"].forEach(function (ev) {
+      sec.addEventListener(ev, preloadWolves, { passive: true, capture: true });
+    });
+  })();
   function showWelcome(text) {
     if (!welcome) return;
     clearTimeout(hideTimer); clearTimeout(outTimer);
-    if (info) info.textContent = text || "";
+    preloadWolves();
+    var t = String(text || "");
+    var solo = t.indexOf("pieteicies solo") !== -1;
+    welcome.classList.toggle("is-solo", solo);
+    welcome.classList.toggle("is-duo", !solo);
+    if (info) info.textContent = t;
     if (formMsg) formMsg.classList.add("kos-msg-quiet");
     welcome.hidden = false;
     welcome.classList.remove("is-out");
     void welcome.offsetWidth;
     welcome.classList.add("is-on");
     runDust();
-    hideTimer = setTimeout(closeWelcome, reduce ? 3200 : 3600);
+    hideTimer = setTimeout(closeWelcome, reduce ? 4000 : 4400);
   }
   if (welcome) {
     welcome.querySelector(".kos-welcome-x").addEventListener("click", closeWelcome);
