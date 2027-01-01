@@ -772,6 +772,21 @@ details.rules.tac > summary::before { content: "04 \00B7"; }
 }
 
 
+/* NY2027 desktop: mouse-following light, stardust and click sparkles */
+@media (hover: hover) and (pointer: fine) {
+  .ny27 { cursor: pointer; }
+  .ny27-spot { position: absolute; z-index: 0; left: 0; top: 0; width: 380px; height: 280px; margin: -140px 0 0 -190px;
+    pointer-events: none; border-radius: 50%; opacity: 0; will-change: transform, opacity;
+    background: radial-gradient(closest-side, rgba(255, 226, 164, .34), rgba(255, 207, 125, .18) 38%, rgba(170, 145, 255, .09) 68%, transparent 100%); }
+  .ny27-mouse { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+  .ny27-glint, .ny27-wave { position: absolute; pointer-events: none; white-space: nowrap; font: inherit; letter-spacing: inherit;
+    color: #fff9e6; -webkit-text-fill-color: #fff9e6; opacity: 0;
+    text-shadow: 0 0 6px rgba(255, 232, 174, .95), 0 0 14px rgba(255, 200, 100, .7); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .ny27-mouse { display: none; }
+}
+
 /* KINGS OF SND signup welcome: photoreal grey wolf with red eyes emerging from mist in a forest (solo = one wolf, team = two wolves) */
 .kos-welcome { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 18px; pointer-events: none; }
 .kos-welcome[hidden] { display: none !important; }
@@ -2348,7 +2363,9 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
   function local(e) { var r = box.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
   box.addEventListener("pointermove", function (e) { var p = local(e); px = p.x; py = p.y; }, { passive: true });
   box.addEventListener("pointerleave", function () { px = py = -999; }, { passive: true });
-  box.addEventListener("pointerdown", function (e) { var p = local(e); px = p.x; py = p.y; burst(p.x, p.y); }, { passive: true });
+  box.addEventListener("pointerdown", function (e) { var p = local(e); px = p.x; py = p.y;
+    if (e.pointerType === "mouse" && window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    burst(p.x, p.y); }, { passive: true });
   document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
   if (window.ResizeObserver) new ResizeObserver(function () { resize(); }).observe(box);
   if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }).observe(box);
@@ -2670,5 +2687,280 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
 })();
 </script>
 
+<script>
+/* NY2027 desktop interactions. Touch keeps the original banner behaviour. No layout changes. */
+(function () {
+  "use strict";
+  var box = document.getElementById("ny2027");
+  if (!box || !window.matchMedia) return;
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+  var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var year = box.querySelector(".ny27-year"), fill = box.querySelector(".ny27-fill");
+  var aurora = box.querySelector(".ny27-aurora"), bloom = box.querySelector(".ny27-bloom"), ambient = box.querySelector(".ny27-fx");
+  var spot, cv, ctx, glint, wave, gold, white;
+  var W = 0, H = 0, dpr = 1, fx = 0, fy = 0, fw = 0, fh = 0;
+  var inside = false, visible = true, raf = 0, last = 0, level = 0;
+  var x = 0, y = 0, tx = 0, ty = 0, lx = 0, ly = 0, px = 0, py = 0;
+  var trailAt = 0, particles = [], rings = [], ripple = null, sizeDirty = true;
+
+  function capable(e) { return fine.matches && (!e || e.pointerType === "mouse"); }
+  function active() { return visible && !document.hidden && fine.matches; }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  function sprite(color, star) {
+    var c = document.createElement("canvas"); c.width = c.height = 48;
+    var g = c.getContext("2d"), grad = g.createRadialGradient(24, 24, 0, 24, 24, 24);
+    grad.addColorStop(0, "rgba(255,255,245,1)");
+    grad.addColorStop(.12, color + ".95)");
+    grad.addColorStop(.32, color + ".28)");
+    grad.addColorStop(1, color + "0)");
+    g.fillStyle = grad; g.fillRect(0, 0, 48, 48);
+    if (star) {
+      g.fillStyle = "rgba(255,250,232,.95)";
+      g.beginPath(); g.moveTo(24, 2); g.quadraticCurveTo(26, 22, 46, 24);
+      g.quadraticCurveTo(26, 26, 24, 46); g.quadraticCurveTo(22, 26, 2, 24);
+      g.quadraticCurveTo(22, 22, 24, 2); g.fill();
+    }
+    return c;
+  }
+
+  function init() {
+    if (cv) return true;
+    if (!year || !fill) return false;
+    var canvas = document.createElement("canvas");
+    ctx = canvas.getContext("2d");
+    if (!ctx) return false;
+    cv = canvas; cv.className = "ny27-mouse";
+    spot = document.createElement("span"); spot.className = "ny27-spot";
+    glint = document.createElement("span"); glint.className = "ny27-glint"; glint.textContent = "2027";
+    wave = document.createElement("span"); wave.className = "ny27-wave"; wave.textContent = "2027";
+    [spot, cv, glint, wave].forEach(function (el) { el.setAttribute("aria-hidden", "true"); });
+    gold = sprite("rgba(255,211,125,", false);
+    white = sprite("rgba(255,235,190,", true);
+    box.insertBefore(spot, box.querySelector(".ny27-in"));
+    box.appendChild(cv);
+    year.appendChild(glint); year.appendChild(wave);
+    if (window.ResizeObserver) new ResizeObserver(function () {
+      sizeDirty = true;
+      if (!active()) return;
+      if (inside || level > 0 || particles.length || rings.length) request();
+    }).observe(box);
+    return true;
+  }
+
+  function measure() {
+    var r = box.getBoundingClientRect();
+    var f = fill.getBoundingClientRect();
+    var nw = box.clientWidth, nh = box.clientHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (W !== nw || H !== nh || cv.width !== Math.round(nw * dpr) || cv.height !== Math.round(nh * dpr)) {
+      W = nw; H = nh;
+      cv.width = Math.max(1, Math.round(W * dpr)); cv.height = Math.max(1, Math.round(H * dpr));
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    fx = f.left - r.left - box.clientLeft; fy = f.top - r.top - box.clientTop;
+    fw = f.width; fh = f.height;
+    [glint, wave].forEach(function (el) {
+      el.style.left = fill.offsetLeft + "px"; el.style.top = fill.offsetTop + "px";
+      el.style.width = fill.offsetWidth + "px"; el.style.height = fill.offsetHeight + "px";
+    });
+    sizeDirty = false;
+  }
+
+  function mask(el, value) {
+    el.style.webkitMaskImage = value; el.style.maskImage = value;
+  }
+  function point(e) {
+    var r = box.getBoundingClientRect();
+    return { x: e.clientX - r.left - box.clientLeft, y: e.clientY - r.top - box.clientTop };
+  }
+  function add(p) {
+    if (particles.length >= 160) particles.shift();
+    particles.push(p);
+  }
+  function request() {
+    if (!raf && cv && active()) { last = performance.now(); raf = requestAnimationFrame(frame); }
+  }
+
+  function clearParticles() {
+    particles.length = 0; rings.length = 0; ripple = null;
+  }
+  function reset() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0; inside = false; level = 0; px = py = 0;
+    clearParticles();
+    [aurora, bloom, ambient].forEach(function (el) {
+      if (el) { el.style.translate = ""; el.style.rotate = ""; }
+    });
+    if (!cv) return;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+    spot.style.opacity = "0"; glint.style.opacity = "0"; wave.style.opacity = "0";
+  }
+
+  function frame(t) {
+    raf = 0;
+    if (!active()) { reset(); return; }
+    if (sizeDirty) measure();
+    var dt = clamp((t - last) / 1000, .001, .05); last = t;
+    var calm = motion.matches;
+    var ease = calm ? 1 : 1 - Math.exp(-dt * 13);
+    x += (tx - x) * ease; y += (ty - y) * ease;
+    var target = inside ? 1 : 0;
+    level += (target - level) * (calm ? 1 : 1 - Math.exp(-dt * (inside ? 9 : 5)));
+    if (Math.abs(target - level) < .004) level = target;
+    var tpX = inside && !calm ? clamp(tx / Math.max(W, 1) * 2 - 1, -1, 1) : 0;
+    var tpY = inside && !calm ? clamp(ty / Math.max(H, 1) * 2 - 1, -1, 1) : 0;
+    var pe = calm ? 1 : 1 - Math.exp(-dt * 5);
+    px += (tpX - px) * pe; py += (tpY - py) * pe;
+    if (Math.abs(tpX - px) < .001) px = tpX;
+    if (Math.abs(tpY - py) < .001) py = tpY;
+
+    spot.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0)";
+    spot.style.opacity = (level * (calm ? .35 : 1)).toFixed(3);
+
+    if (px || py) {
+      aurora.style.translate = (px * 22).toFixed(2) + "px " + (py * 9).toFixed(2) + "px";
+      aurora.style.rotate = (px * 1.6).toFixed(3) + "deg";
+      bloom.style.translate = (px * 10).toFixed(2) + "px " + (py * 4).toFixed(2) + "px";
+      ambient.style.translate = (px * -12).toFixed(2) + "px " + (py * -7).toFixed(2) + "px";
+      ambient.style.rotate = (px * -.8).toFixed(3) + "deg";
+    } else {
+      [aurora, bloom, ambient].forEach(function (el) {
+        if (el.style.translate) el.style.translate = "";
+        if (el.style.rotate) el.style.rotate = "";
+      });
+    }
+
+    // Respect the original reveal: never show the digits before the filled year appears.
+    var revealed = parseFloat(getComputedStyle(fill).opacity) || 0;
+    var dx = Math.max(fx - x, 0, x - (fx + fw)), dy = Math.max(fy - y, 0, y - (fy + fh));
+    var near = clamp(1 - Math.sqrt(dx * dx + dy * dy) / 110, 0, 1);
+    var ga = level * near * revealed * (calm ? .3 : .95);
+    glint.style.opacity = ga.toFixed(3);
+    if (ga > 0) {
+      mask(glint, "radial-gradient(circle 78px at " + (x - fx).toFixed(1) + "px " +
+        (clamp(y, fy + fh * .3, fy + fh * .7) - fy).toFixed(1) + "px, #000 0%, rgba(0,0,0,.65) 42%, transparent 100%)");
+    }
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "lighter";
+    for (var i = particles.length - 1; i >= 0; i--) {
+      var p = particles[i];
+      p.life += dt;
+      if (p.life >= p.max) { particles.splice(i, 1); continue; }
+      var drag = Math.exp(-p.drag * dt);
+      p.vx *= drag; p.vy = p.vy * drag + p.gravity * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      var k = p.life / p.max;
+      var alpha = Math.min(1, p.life / .06 + .35) * Math.pow(1 - k, 1.25);
+      alpha *= .78 + .22 * Math.sin(t * .012 + p.ph);
+      var size = p.size * (1 - .45 * k);
+      ctx.globalAlpha = clamp(alpha, 0, 1);
+      ctx.drawImage(p.star ? white : gold, p.x - size / 2, p.y - size / 2, size, size);
+    }
+    for (var j = rings.length - 1; j >= 0; j--) {
+      var q = rings[j]; q.life += dt;
+      if (q.life >= .85) { rings.splice(j, 1); continue; }
+      var rk = q.life / .85;
+      ctx.globalAlpha = (1 - rk) * .42;
+      ctx.strokeStyle = "#ffe4ad"; ctx.lineWidth = 1.4 * (1 - rk) + .3;
+      ctx.beginPath(); ctx.arc(q.x, q.y, 6 + (1 - Math.pow(1 - rk, 3)) * 105, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+
+    if (ripple) {
+      ripple.life += dt;
+      var u = ripple.life / .95;
+      if (u >= 1) { ripple = null; wave.style.opacity = "0"; }
+      else {
+        var radius = 8 + (1 - Math.pow(1 - u, 2)) * Math.max(W * .65, 360);
+        var inner = Math.max(0, radius - 65);
+        mask(wave, "radial-gradient(circle at " + (ripple.x - fx).toFixed(1) + "px " + (ripple.y - fy).toFixed(1) +
+          "px, transparent " + inner.toFixed(1) + "px, #000 " + Math.max(1, radius - 25).toFixed(1) +
+          "px, transparent " + (radius + 20).toFixed(1) + "px)");
+        wave.style.opacity = (Math.sin(Math.PI * Math.min(1, u * 1.1)) * revealed).toFixed(3);
+      }
+    } else if (wave.style.opacity !== "0") wave.style.opacity = "0";
+
+    var moving = Math.abs(tx - x) > .15 || Math.abs(ty - y) > .15 || level !== target ||
+      Math.abs(tpX - px) > .001 || Math.abs(tpY - py) > .001;
+    if (moving || particles.length || rings.length || ripple || (revealed < 1 && inside && !calm)) {
+      raf = requestAnimationFrame(frame);
+    }
+  }
+
+  function enter(p) {
+    if (!inside && level < .05) { x = p.x; y = p.y; }
+    if (!inside) { lx = p.x; ly = p.y; }
+    inside = true; tx = p.x; ty = p.y;
+  }
+
+  box.addEventListener("pointermove", function (e) {
+    if (!capable(e) || !active() || !init()) return;
+    var p = point(e);
+    enter(p);
+    var now = performance.now();
+    if (!motion.matches) {
+      var d = Math.hypot(p.x - lx, p.y - ly);
+      if (d >= 5 && now - trailAt >= 28) {
+        var n = d > 35 ? 2 : 1;
+        for (var i = 0; i < n; i++) {
+          var a = (i + 1) / n;
+          add({ x: lx + (p.x - lx) * a + (Math.random() - .5) * 8,
+            y: ly + (p.y - ly) * a + (Math.random() - .5) * 8,
+            vx: (Math.random() - .5) * 18, vy: -5 + (Math.random() - .5) * 16,
+            drag: .8, gravity: -5, size: i === 0 && Math.random() < .45 ? 11 + Math.random() * 7 : 5 + Math.random() * 6,
+            star: Math.random() < .38, life: 0, max: .75 + Math.random() * .55, ph: Math.random() * 6.28 });
+        }
+        trailAt = now; lx = p.x; ly = p.y;
+      }
+    }
+    request();
+  }, { passive: true });
+
+  box.addEventListener("pointerleave", function (e) {
+    if (!capable(e) || !cv) return;
+    inside = false;
+    if (active()) request(); else reset();
+  }, { passive: true });
+
+  box.addEventListener("pointerdown", function (e) {
+    if (!capable(e) || e.button !== 0 || !active() || !init()) return;
+    var p = point(e);
+    enter(p);
+    if (!motion.matches) {
+      var count = 40, offset = Math.random() * Math.PI * 2;
+      for (var i = 0; i < count; i++) {
+        var a = offset + i / count * Math.PI * 2 + (Math.random() - .5) * .18;
+        var speed = 110 + Math.random() * 300;
+        var star = i % 3 === 0;
+        add({ x: p.x, y: p.y, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed,
+          drag: 3.1, gravity: 8, size: star ? 13 + Math.random() * 9 : 5 + Math.random() * 6,
+          star: star, life: 0, max: .75 + Math.random() * .5, ph: Math.random() * 6.28 });
+      }
+      if (rings.length >= 4) rings.shift();
+      rings.push({ x: p.x, y: p.y, life: 0 });
+      ripple = { x: p.x, y: p.y, life: 0 };
+    }
+    request();
+  }, { passive: true });
+
+  function sync() { if (!active()) reset(); }
+  document.addEventListener("visibilitychange", sync);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting; sync();
+    }).observe(box);
+  }
+  function listen(mq, fn) {
+    if (mq.addEventListener) mq.addEventListener("change", fn);
+    else if (mq.addListener) mq.addListener(fn);
+  }
+  listen(fine, reset);
+  listen(motion, reset);
+  window.addEventListener("blur", function () { if (inside) { inside = false; request(); } });
+})();
+</script>
 </body>
 </html>
