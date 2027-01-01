@@ -770,6 +770,112 @@ details.rules.tac > summary::before { content: "04 \00B7"; }
   .ny27-pre, .ny27-post { opacity: .92; }
   .ny27-trace, .ny27-fx { display: none; }
 }
+
+/* KINGS OF SND magic moments */
+.kos-welcome { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 18px; pointer-events: none; }
+.kos-welcome[hidden] { display: none !important; }
+.kos-welcome-card {
+  pointer-events: auto; position: relative; width: min(420px, 100%);
+  padding: 1.35rem 1.25rem 1.2rem; text-align: center; overflow: hidden;
+  color: #f6efe0; border-radius: 18px;
+  background:
+    radial-gradient(120% 80% at 50% -10%, rgba(232,185,90,.18), transparent 55%),
+    linear-gradient(165deg, #121018, #07080e);
+  border: 1px solid rgba(232,205,150,.38);
+  box-shadow: 0 18px 50px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,236,190,.06);
+  opacity: 0; transform: translateY(8px) scale(.985);
+  transition: opacity .45s ease, transform .45s ease;
+}
+.kos-welcome.is-on .kos-welcome-card { opacity: 1; transform: none; }
+.kos-welcome.is-out .kos-welcome-card { opacity: 0; transform: translateY(6px); }
+.kos-welcome-card::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(120,220,210,.08) 48%, rgba(186,160,255,.08) 58%, transparent 74%);
+  opacity: .9;
+}
+.kos-welcome-eyes { width: 148px; height: 62px; margin: .15rem auto .35rem; display: block; opacity: 0; filter: drop-shadow(0 0 8px rgba(255,196,92,.0)); }
+.kos-welcome.is-on .kos-welcome-eyes { animation: kos-eyes 2.6s ease both; }
+@keyframes kos-eyes {
+  0% { opacity: 0; filter: drop-shadow(0 0 0 rgba(255,196,92,0)); }
+  18% { opacity: 1; filter: drop-shadow(0 0 10px rgba(255,186,70,.95)) drop-shadow(0 0 22px rgba(255,150,40,.55)); }
+  42% { opacity: 1; filter: drop-shadow(0 0 14px rgba(255,214,130,.95)) drop-shadow(0 0 28px rgba(255,176,70,.45)); }
+  100% { opacity: .92; filter: drop-shadow(0 0 8px rgba(255,196,92,.7)); }
+}
+.kos-welcome-dust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.kos-welcome-kicker { position: relative; margin: .15rem 0 0; font: 500 .72rem/1.2 Oswald, sans-serif; letter-spacing: .28em; text-transform: uppercase; color: #e8cd96; opacity: 0; }
+.kos-welcome-title { position: relative; margin: .35rem 0 0; font: 500 clamp(1.7rem, 6vw, 2.15rem)/1.05 "Cormorant NY", Georgia, serif; letter-spacing: .04em;
+  background: linear-gradient(100deg, #f6e7c1, #e8c27a 40%, #fff6df 55%, #d7b06a);
+  -webkit-background-clip: text; background-clip: text; color: transparent; opacity: 0; }
+.kos-welcome-sub { position: relative; margin: .35rem 0 0; font: 500 .95rem/1.35 Inter, sans-serif; color: #f3ead6; opacity: 0; }
+.kos-welcome-info { position: relative; margin: .55rem 0 0; font: 400 .86rem/1.45 Inter, sans-serif; color: #c9c2b2; opacity: 0; }
+.kos-welcome.is-on .kos-welcome-kicker,
+.kos-welcome.is-on .kos-welcome-title,
+.kos-welcome.is-on .kos-welcome-sub,
+.kos-welcome.is-on .kos-welcome-info { animation: kos-rise .7s ease both; }
+.kos-welcome.is-on .kos-welcome-kicker { animation-delay: .55s; }
+.kos-welcome.is-on .kos-welcome-title { animation-delay: .7s; }
+.kos-welcome.is-on .kos-welcome-sub { animation-delay: .85s; }
+.kos-welcome.is-on .kos-welcome-info { animation-delay: 1s; }
+@keyframes kos-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.kos-welcome-x {
+  position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border-radius: 999px;
+  border: 1px solid rgba(232,205,150,.35); background: rgba(8,8,12,.55); color: #f3e6c4;
+  font-size: 1.05rem; line-height: 1; cursor: pointer;
+}
+.kos-welcome-x:focus-visible { outline: 2px solid #e8cd96; outline-offset: 2px; }
+#form-msg.kos-msg-quiet { visibility: hidden; }
+
+.kos-fresh { position: relative; overflow: hidden; }
+.kos-fresh .t {
+  color: #ffe7b0;
+  text-shadow: 0 0 10px rgba(232,185,90,.85), 0 0 22px rgba(232,185,90,.35);
+  animation: kos-nameglow 1.6s ease both;
+}
+.kos-fresh::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,236,190,.0) 42%, rgba(255,236,190,.55) 50%, rgba(255,214,140,.0) 58%, transparent 66%);
+  transform: translateX(-120%);
+  animation: kos-sweep 1.35s ease .08s both;
+}
+@keyframes kos-nameglow {
+  0% { text-shadow: none; color: inherit; }
+  28% { color: #ffe7b0; text-shadow: 0 0 12px rgba(255,214,130,.95), 0 0 26px rgba(232,185,90,.45); }
+  100% { color: inherit; text-shadow: none; }
+}
+@keyframes kos-sweep { to { transform: translateX(120%); } }
+
+.kos-orb {
+  position: fixed; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px;
+  border-radius: 50%; pointer-events: none; z-index: 70;
+  background: radial-gradient(circle at 35% 30%, #fff8e6, #f0c878 42%, rgba(232,185,90,.15) 72%, transparent 74%);
+  box-shadow: 0 0 10px rgba(255,214,130,.95), 0 0 22px rgba(232,185,90,.55);
+  will-change: transform, opacity;
+}
+.kos-pulse { position: relative; }
+.kos-pulse > i, .kos-pulse i { animation: kos-barpulse 1s ease; }
+@keyframes kos-barpulse {
+  0% { filter: brightness(1); box-shadow: none; }
+  35% { filter: brightness(1.55); box-shadow: 0 0 14px rgba(255,214,130,.9), 0 0 26px rgba(232,185,90,.45); }
+  100% { filter: brightness(1); box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kos-welcome-card, .kos-welcome.is-on .kos-welcome-card { transition: none; transform: none; opacity: 1; }
+  .kos-welcome.is-on .kos-welcome-eyes,
+  .kos-welcome.is-on .kos-welcome-kicker,
+  .kos-welcome.is-on .kos-welcome-title,
+  .kos-welcome.is-on .kos-welcome-sub,
+  .kos-welcome.is-on .kos-welcome-info { animation: none; opacity: 1; transform: none; }
+  .kos-welcome-eyes { opacity: 1; filter: drop-shadow(0 0 8px rgba(255,196,92,.7)); }
+  .kos-fresh .t, .kos-fresh::after, .kos-pulse > i, .kos-pulse i { animation: none; }
+  .kos-fresh .t { color: #ffe7b0; text-shadow: 0 0 8px rgba(232,185,90,.55); }
+  .kos-fresh::after { display: none; }
+  .kos-orb { display: none; }
+}
+@media (max-width: 420px) {
+  .kos-welcome { padding: 12px; align-items: end; }
+  .kos-welcome-card { width: 100%; margin-bottom: 8px; padding: 1.15rem 1rem 1.05rem; }
+}
+
 </style>
 </head>
 <body>
@@ -1137,6 +1243,7 @@ function render(teams) {
   });
   $("#team-empty").textContent = "Nav pieteikusies neviena komanda.";
   $("#team-empty").hidden = n > 0;
+  if (window.KOSMagic) window.KOSMagic.noteTeams(teams.map(function (t) { return t.team; }));
   const full = n >= max;
   $("#reg-btn").disabled = full;
   $("#reg-btn").textContent = full ? "Visas vietas aizņemtas" : "Pieteikt komandu";
@@ -1682,6 +1789,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
         list.append(li); li.append(nick);
       });
       soloLoaded = true;
+      if (window.KOSMagic) window.KOSMagic.noteSolo(rows.map(function (r) { return String(r.player || "").split("#")[0].trim(); }));
       empty.textContent = "Nav pieteicies neviens solo spēlētājs.";
       empty.hidden = rows.length > 0;
       soloAvailability();
@@ -1930,5 +2038,267 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
   resize(); reset(); start();
 })();
 </script>
+
+<div class="kos-welcome" id="kos-welcome" hidden>
+  <div class="kos-welcome-card" role="status" aria-live="polite">
+    <button class="kos-welcome-x" type="button" aria-label="Aizvērt">×</button>
+    <canvas class="kos-welcome-dust" aria-hidden="true"></canvas>
+    <svg class="kos-welcome-eyes" viewBox="0 0 180 70" aria-hidden="true" focusable="false">
+      <path d="M16 40 C34 22, 62 18, 84 34 C68 42, 40 48, 16 40 Z" fill="#140e08" stroke="#e8c27a" stroke-width="1.1"/>
+      <path d="M96 34 C118 18, 146 22, 164 40 C140 48, 112 42, 96 34 Z" fill="#140e08" stroke="#e8c27a" stroke-width="1.1"/>
+      <path d="M40 36 L58 33 L54 40 Z" fill="#ffd27a"/>
+      <path d="M140 36 L122 33 L126 40 Z" fill="#ffd27a"/>
+    </svg>
+    <p class="kos-welcome-kicker">KINGS OF SND</p>
+    <p class="kos-welcome-title">Tu esi iekšā!</p>
+    <p class="kos-welcome-sub">Laipni lūgts KINGS OF SND</p>
+    <p class="kos-welcome-info" id="kos-welcome-info"></p>
+  </div>
+</div>
+
+<script>
+/* KINGS OF SND magic moments: signup welcome, new-name glow, vote orb. Presentation only. */
+(function () {
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var welcome = document.getElementById("kos-welcome");
+  var info = document.getElementById("kos-welcome-info");
+  var formMsg = document.getElementById("form-msg");
+  var hideTimer = 0, outTimer = 0, dustRaf = 0;
+
+  function stopDust() { if (dustRaf) cancelAnimationFrame(dustRaf); dustRaf = 0; }
+  function runDust() {
+    if (reduce || !welcome) return;
+    var cv = welcome.querySelector("canvas");
+    if (!cv) return;
+    var ctx = cv.getContext("2d");
+    var rect = welcome.querySelector(".kos-welcome-card").getBoundingClientRect();
+    var d = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.max(1, Math.round(rect.width * d));
+    cv.height = Math.max(1, Math.round(rect.height * d));
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    var parts = [];
+    for (var i = 0; i < 28; i++) parts.push({
+      x: Math.random() * rect.width, y: rect.height * (.35 + Math.random() * .6),
+      r: .6 + Math.random() * 1.3, vy: -(8 + Math.random() * 16), vx: (Math.random() - .5) * 8,
+      ph: Math.random() * 6.28
+    });
+    var t0 = performance.now();
+    function frame(t) {
+      var life = (t - t0) / 1000;
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      if (life < .45) { dustRaf = requestAnimationFrame(frame); return; }
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        p.x += p.vx * .016; p.y += p.vy * .016; p.ph += .08;
+        var a = Math.max(0, Math.min(1, (life - .45) / .35)) * (.35 + .45 * (.5 + .5 * Math.sin(p.ph)));
+        if (life > 2.3) a *= Math.max(0, 1 - (life - 2.3) / .6);
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832);
+        ctx.fillStyle = "rgba(255,226,160," + a.toFixed(3) + ")";
+        ctx.fill();
+      }
+      if (life < 3) dustRaf = requestAnimationFrame(frame);
+    }
+    stopDust();
+    dustRaf = requestAnimationFrame(frame);
+  }
+  function closeWelcome() {
+    if (!welcome || welcome.hidden) return;
+    welcome.classList.add("is-out");
+    welcome.classList.remove("is-on");
+    clearTimeout(hideTimer);
+    outTimer = setTimeout(function () {
+      welcome.hidden = true;
+      welcome.classList.remove("is-out");
+      stopDust();
+      if (formMsg) formMsg.classList.remove("kos-msg-quiet");
+    }, reduce ? 0 : 380);
+  }
+  function showWelcome(text) {
+    if (!welcome) return;
+    clearTimeout(hideTimer); clearTimeout(outTimer);
+    if (info) info.textContent = text || "";
+    if (formMsg) formMsg.classList.add("kos-msg-quiet");
+    welcome.hidden = false;
+    welcome.classList.remove("is-out");
+    void welcome.offsetWidth;
+    welcome.classList.add("is-on");
+    runDust();
+    hideTimer = setTimeout(closeWelcome, reduce ? 2600 : 2800);
+  }
+  if (welcome) {
+    welcome.querySelector(".kos-welcome-x").addEventListener("click", closeWelcome);
+    welcome.querySelector(".kos-welcome-card").addEventListener("click", function (e) {
+      if (e.target.closest(".kos-welcome-x")) return;
+      closeWelcome();
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeWelcome(); });
+  }
+
+  function watchMsg(el, test, fn) {
+    if (!el) return;
+    var last = "";
+    new MutationObserver(function () {
+      var text = (el.textContent || "").trim();
+      var ok = el.classList.contains("ok");
+      if (!ok || !text || text === last) return;
+      last = text;
+      if (test(text)) fn(text);
+    }).observe(el, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+  }
+  watchMsg(formMsg, function (t) {
+    return t.indexOf("ir pieteikta") !== -1 || t.indexOf("pieteicies solo") !== -1;
+  }, showWelcome);
+
+  var TEAM_KEY = "kos_seen_teams_v1";
+  var SOLO_KEY = "kos_seen_solo_v1";
+  function readSeen(key) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (raw == null) return null;
+      var arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : null;
+    } catch (e) { return null; }
+  }
+  function writeSeen(key, arr) {
+    try { localStorage.setItem(key, JSON.stringify(arr)); } catch (e) {}
+  }
+  function markFresh(list, names, key) {
+    if (!list) return;
+    var seen = readSeen(key);
+    var current = names.map(function (n) { return String(n || "").trim(); }).filter(Boolean);
+    if (seen == null) { writeSeen(key, current); return; }
+    var set = {};
+    seen.forEach(function (n) { set[n] = true; });
+    var items = list.querySelectorAll("li");
+    var changed = false;
+    current.forEach(function (name, i) {
+      if (set[name]) return;
+      set[name] = true; changed = true;
+      var li = null;
+      for (var k = 0; k < items.length; k++) {
+        var t = items[k].querySelector(".t");
+        if (t && t.textContent.trim() === name) { li = items[k]; break; }
+      }
+      if (li) {
+        li.classList.remove("kos-fresh");
+        void li.offsetWidth;
+        li.classList.add("kos-fresh");
+      }
+    });
+    if (changed || seen.length !== current.length) {
+      var merged = seen.slice();
+      current.forEach(function (n) { if (merged.indexOf(n) === -1) merged.push(n); });
+      writeSeen(key, merged);
+    }
+  }
+
+  function fly(fromEl, toEl, delay) {
+    if (!fromEl || !toEl) return;
+    if (reduce) {
+      toEl.classList.add("kos-pulse");
+      setTimeout(function () { toEl.classList.remove("kos-pulse"); }, 900);
+      return;
+    }
+    setTimeout(function () {
+      var a = fromEl.getBoundingClientRect();
+      var b = toEl.getBoundingClientRect();
+      var x0 = a.left + a.width / 2, y0 = a.top + a.height / 2;
+      var x1 = b.left + Math.min(b.width * .72, Math.max(12, b.width - 8)), y1 = b.top + b.height / 2;
+      var orb = document.createElement("span");
+      orb.className = "kos-orb";
+      orb.setAttribute("aria-hidden", "true");
+      document.body.appendChild(orb);
+      var t0 = performance.now(), dur = 720;
+      function step(t) {
+        var p = Math.min(1, (t - t0) / dur);
+        var e = 1 - Math.pow(1 - p, 3);
+        var x = x0 + (x1 - x0) * e;
+        var y = y0 + (y1 - y0) * e - Math.sin(p * Math.PI) * 36;
+        orb.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) scale(" + (1 - p * .25).toFixed(3) + ")";
+        orb.style.opacity = String(p < .85 ? 1 : (1 - p) / .15);
+        if (p < 1) requestAnimationFrame(step);
+        else {
+          orb.remove();
+          toEl.classList.remove("kos-pulse");
+          void toEl.offsetWidth;
+          toEl.classList.add("kos-pulse");
+          setTimeout(function () { toEl.classList.remove("kos-pulse"); }, 1000);
+        }
+      }
+      requestAnimationFrame(step);
+    }, delay || 0);
+  }
+
+  var pendingMaps = null;
+  var voteForm = document.getElementById("vote-form");
+  if (voteForm) {
+    voteForm.addEventListener("submit", function () {
+      pendingMaps = Array.prototype.map.call(document.querySelectorAll(".map-card[aria-pressed=true]"), function (b) { return b; });
+    }, true);
+  }
+  watchMsg(document.getElementById("vote-msg"), function (t) {
+    return t.indexOf("balss ir saglabāta") !== -1 || t.indexOf("balsojums ir atjaunināts") !== -1;
+  }, function () {
+    var cards = pendingMaps || [];
+    setTimeout(function () {
+      cards.forEach(function (card, i) {
+        var name = (card.querySelector(".mn") || {}).textContent || "";
+        var row = null;
+        document.querySelectorAll("#res-list li").forEach(function (li) {
+          var rn = li.querySelector(".rn");
+          if (rn && rn.textContent.trim() === name.trim()) row = li.querySelector(".rb");
+        });
+        fly(card, row, i * 140);
+      });
+    }, 80);
+  });
+
+  var lastFormatBtn = null;
+  document.querySelectorAll("#formata-balsojums .kv-card").forEach(function (b) {
+    b.addEventListener("click", function () { lastFormatBtn = b; }, true);
+  });
+  watchMsg(document.getElementById("kv-msg"), function (t) {
+    return t.indexOf("ieskaitīta") !== -1 || t.indexOf("mainīta") !== -1;
+  }, function (t) {
+    var choice = t.indexOf("3v3") !== -1 ? "3v3" : "2v2";
+    var btn = document.querySelector('#formata-balsojums .kv-card[data-format="' + choice + '"]') || lastFormatBtn;
+    var bar = document.getElementById("kv-bar-" + choice);
+    var target = bar ? bar.parentElement : null;
+    setTimeout(function () { fly(btn, target, 0); }, 60);
+  });
+
+  function namesOf(sel) {
+    return Array.prototype.map.call(document.querySelectorAll(sel + " li .t"), function (el) { return el.textContent.trim(); });
+  }
+  function loaded(emptySel, loadingText) {
+    var el = document.getElementById(emptySel);
+    if (!el) return false;
+    var t = (el.textContent || "").trim();
+    if (t.indexOf(loadingText) === 0) return false;
+    if (t.indexOf("Neizdevās") === 0) return false;
+    return true;
+  }
+  function bootLists() {
+    if (loaded("team-empty", "Ielādē")) markFresh(document.getElementById("team-list"), namesOf("#team-list"), TEAM_KEY);
+    if (loaded("solo-empty", "Ielādē")) markFresh(document.getElementById("solo-list"), namesOf("#solo-list"), SOLO_KEY);
+  }
+  window.KOSMagic = {
+    welcome: showWelcome,
+    noteTeams: function (names) { markFresh(document.getElementById("team-list"), names || [], TEAM_KEY); },
+    noteSolo: function (names) { markFresh(document.getElementById("solo-list"), names || [], SOLO_KEY); }
+  };
+  bootLists();
+  var tries = 0;
+  var bootTimer = setInterval(function () {
+    tries++;
+    bootLists();
+    var teamsDone = loaded("team-empty", "Ielādē");
+    var soloDone = loaded("solo-empty", "Ielādē");
+    if ((teamsDone && soloDone) || tries > 40) clearInterval(bootTimer);
+  }, 250);
+})();
+</script>
+
 </body>
 </html>
