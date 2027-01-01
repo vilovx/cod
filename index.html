@@ -1346,7 +1346,7 @@ details.rules.tac > summary::before { content: "04 \00B7"; }
     '#kos-test-pill{position:fixed;left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:70;' +
     'max-width:calc(100vw - 20px);padding:4px 10px;border:1px solid rgba(255,210,100,.55);border-radius:999px;' +
     'background:rgba(12,12,16,.86);color:#ffe29a;font:600 11px/1.4 system-ui,sans-serif;cursor:pointer;opacity:.9}' +
-    '#kos-test-pill[hidden]{display:none!important}' +
+    '#kos-test-pill[hidden]{display:none!important}body:has(#kos-welcome:not([hidden])) #kos-test-pill{visibility:hidden}' +
     '#kos-test-pill:focus-visible{outline:2px solid #ffe29a;outline-offset:2px}' +
     '.kos-test-badge{position:absolute;top:8px;left:8px;z-index:6;padding:4px 9px;border:1px solid #ffe29a;' +
     'border-radius:3px;background:rgba(10,10,12,.88);color:#ffe29a;font:700 12px/1.2 ui-monospace,monospace;letter-spacing:.12em;pointer-events:none}' +
